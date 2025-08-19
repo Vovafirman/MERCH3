@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест исправлений help.html</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест исправлений help.html</h1>
+    
+    <div class="test-section">
+        <h2>📋 Что было исправлено:</h2>
+        <ul>
+            <li>✅ Удалена неиспользуемая функция showAppealSuccessModal()</li>
+            <li>✅ Исправлены лишние скобки в конце файла</li>
+            <li>✅ Добавлена отладочная информация для бургер меню</li>
+            <li>✅ Добавлена отладочная информация для формы</li>
+            <li>✅ Добавлены проверки на существование элементов</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Тестирование:</h2>
+        <button onclick="openHelpPage()" class="success">📄 Открыть help.html</button>
+        <button onclick="openAdminPanel()" class="success">⚙️ Открыть админ панель</button>
+        <button onclick="checkAppeals()">🔍 Проверить обращения</button>
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Инструкции по тестированию:</h2>
+        <ol>
+            <li>Откройте help.html</li>
+            <li>Проверьте, работает ли бургер меню (нажмите на три полоски)</li>
+            <li>Заполните форму и нажмите "ОТПРАВИТЬ"</li>
+            <li>Проверьте, появился ли alert с сообщением</li>
+            <li>Откройте админ панель</li>
+            <li>Проверьте, есть ли уведомление на кнопке "Обращения"</li>
+            <li>Перейдите в раздел "Обращения"</li>
+            <li>Проверьте, отображается ли ваше обращение</li>
+        </ol>
+    </div>
+
+    <script>
+        // Открыть страницы
+        function openHelpPage() {
+            window.open('help.html', '_blank');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Проверить обращения
+        function checkAppeals() {
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const lastViewed = parseInt(localStorage.getItem('lastViewedAppealId') || '0');
+            
+            console.log('📊 Все обращения:', appeals);
+            console.log('👁️ lastViewedAppealId:', lastViewed);
+            
+            const newAppeals = appeals.filter(appeal => appeal.id > lastViewed);
+            console.log('🆕 Новые обращения:', newAppeals);
+            
+            updateStatus(`📊 Всего обращений: ${appeals.length}, Новых: ${newAppeals.length}`, 'info');
+        }
+        
+        // Обновить статус
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию', 'info');
+        checkAppeals();
+    </script>
+</body>
+</html> 

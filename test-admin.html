@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест админ-панели</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест улучшенной админ-панели</h1>
+    
+    <div class="test-section">
+        <h2>Тест 1: Проверка localStorage</h2>
+        <button class="test-button" onclick="testLocalStorage()">Проверить данные товаров</button>
+        <div id="localStorageResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Тест 2: Инициализация каталога</h2>
+        <button class="test-button" onclick="initializeProducts()">Инициализировать 30 товаров</button>
+        <button class="test-button" onclick="clearAllProducts()">Очистить все товары</button>
+        <div id="initResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Тест 3: Проверка страницы товара</h2>
+        <button class="test-button" onclick="testProductPage()">Открыть страницу товара</button>
+        <div id="productPageResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Ссылки на файлы</h2>
+        <p><a href="admin.html" target="_blank">Админ-панель</a></p>
+        <p><a href="product.html?id=1" target="_blank">Страница товара (ID=1)</a></p>
+        <p><a href="product.html?id=2" target="_blank">Страница товара (ID=2)</a></p>
+    </div>
+
+    <script src="init-products.js"></script>
+    <script>
+        function testLocalStorage() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const result = document.getElementById('localStorageResult');
+            result.innerHTML = `
+                <h3>Найдено товаров: ${products.length}</h3>
+                <pre>${JSON.stringify(products, null, 2)}</pre>
+            `;
+        }
+
+        function testProductPage() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            if (products.length > 0) {
+                const firstProduct = products[0];
+                window.open(`product.html?id=${firstProduct.id}`, '_blank');
+                document.getElementById('productPageResult').innerHTML = `
+                    <h3>Страница товара открыта!</h3>
+                    <p>Товар: ${firstProduct.name}</p>
+                `;
+            } else {
+                document.getElementById('productPageResult').innerHTML = `
+                    <h3>Ошибка!</h3>
+                    <p>Нет товаров в базе данных</p>
+                `;
+            }
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Тестовая страница загружена');
+            testLocalStorage();
+        });
+    </script>
+</body>
+</html> 

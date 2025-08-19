@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест исправления багов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed #ccc;
+            display: inline-block;
+            margin: 5px;
+            background: #f9f9f9;
+            text-align: center;
+            line-height: 100px;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🐛 Тест исправления багов</h1>
+    
+    <div class="test-section">
+        <h2>1. Создание товара с изображениями</h2>
+        <p>Загрузите изображения и создайте товар:</p>
+        
+        <div>
+            <input type="file" id="image1" accept="image/*">
+            <div class="image-preview" id="preview1">Фото 1</div>
+        </div>
+        <div>
+            <input type="file" id="image2" accept="image/*">
+            <div class="image-preview" id="preview2">Фото 2</div>
+        </div>
+        <div>
+            <input type="file" id="image3" accept="image/*">
+            <div class="image-preview" id="preview3">Фото 3</div>
+        </div>
+        <div>
+            <input type="file" id="image4" accept="image/*">
+            <div class="image-preview" id="preview4">Фото 4</div>
+        </div>
+        
+        <button onclick="createTestProduct()" class="success">🛍️ Создать товар</button>
+        <button onclick="clearImages()">🗑️ Очистить</button>
+        
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Проверка исправлений</h2>
+        <button onclick="openProductPage()">📄 Открыть страницу товара</button>
+        <button onclick="openAdminPanel()">⚙️ Открыть админ панель</button>
+        <button onclick="checkData()">🔍 Проверить данные</button>
+        
+        <h3>Что должно работать:</h3>
+        <ul>
+            <li>✅ Фото отображаются на странице товара (не заглушки)</li>
+            <li>✅ Кнопка "Сохранить товар" работает в админ панели</li>
+            <li>✅ Кнопки размеров и цветов работают</li>
+        </ul>
+    </div>
+
+    <script>
+        // Простая загрузка изображений
+        for (let i = 1; i <= 4; i++) {
+            const input = document.getElementById(`image${i}`);
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById(`preview${i}`);
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Создание тестового товара
+        function createTestProduct() {
+            const images = [];
+            for (let i = 1; i <= 4; i++) {
+                const preview = document.getElementById(`preview${i}`);
+                const img = preview.querySelector('img');
+                if (img && img.src) {
+                    images.push(img.src);
+                }
+            }
+            
+            if (images.length === 0) {
+                updateStatus('❌ Загрузите хотя бы одно изображение!', 'error');
+                return;
+            }
+            
+            const testProduct = {
+                id: 999,
+                name: "Тестовый товар для проверки",
+                price: 2500,
+                description: "Товар для проверки исправления багов",
+                images: images,
+                sizes: ["S", "M", "L"],
+                colors: ["Красный", "Синий"]
+            };
+            
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const existingIndex = products.findIndex(p => p.id === 999);
+            
+            if (existingIndex !== -1) {
+                products[existingIndex] = testProduct;
+            } else {
+                products.push(testProduct);
+            }
+            
+            localStorage.setItem('products', JSON.stringify(products));
+            updateStatus(`✅ Товар создан с ${images.length} изображениями!`, 'success');
+        }
+        
+        // Очистка изображений
+        function clearImages() {
+            for (let i = 1; i <= 4; i++) {
+                const preview = document.getElementById(`preview${i}`);
+                preview.innerHTML = `Фото ${i}`;
+                const input = document.getElementById(`image${i}`);
+                input.value = '';
+            }
+            updateStatus('🗑️ Изображения очищены', 'info');
+        }
+        
+        // Открытие страниц
+        function openProductPage() {
+            window.open('product.html?id=999', '_blank');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Проверка данных
+        function checkData() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const testProduct = products.find(p => p.id === 999);
+            
+            if (testProduct) {
+                updateStatus(`✅ Товар найден: ${testProduct.name}, изображений: ${testProduct.images ? testProduct.images.length : 0}`, 'success');
+            } else {
+                updateStatus('❌ Товар не найден!', 'error');
+            }
+        }
+        
+        // Обновление статуса
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию', 'info');
+    </script>
+</body>
+</html> 

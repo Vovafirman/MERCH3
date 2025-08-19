@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест номеров обращений</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .appeal-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+        .appeal-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔢 Тест номеров обращений</h1>
+    
+    <div class="test-section">
+        <h2>📋 Что добавлено:</h2>
+        <ul>
+            <li>✅ Порядковые номера обращений (APL-0001, APL-0002...)</li>
+            <li>✅ Функция генерации номеров</li>
+            <li>✅ Отображение номеров в админ панели</li>
+            <li>✅ Совместимость со старыми обращениями</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Тестирование:</h2>
+        <button onclick="openHelpPage()" class="success">📄 Открыть help.html</button>
+        <button onclick="openAdminPanel()" class="success">⚙️ Открыть админ панель</button>
+        <button onclick="addTestAppeal()" class="success">➕ Добавить тестовое обращение</button>
+        <button onclick="addMultipleAppeals()" class="success">📝 Добавить 5 обращений</button>
+        <button onclick="clearAppeals()" class="error">🗑️ Очистить обращения</button>
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Список обращений:</h2>
+        <div id="appealsList" class="appeal-list">Загрузка...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Инструкции по тестированию:</h2>
+        <ol>
+            <li>Нажмите "Добавить тестовое обращение" несколько раз</li>
+            <li>Проверьте, что номера идут по порядку: APL-0001, APL-0002...</li>
+            <li>Откройте админ панель и проверьте отображение номеров</li>
+            <li>Откройте help.html и отправьте реальное обращение</li>
+            <li>Проверьте, что номер продолжается с правильного значения</li>
+        </ol>
+    </div>
+
+    <script>
+        // Функция генерации номера обращения
+        function generateAppealNumber() {
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const nextNumber = appeals.length + 1;
+            return 'APL-' + String(nextNumber).padStart(4, '0');
+        }
+        
+        // Открыть страницы
+        function openHelpPage() {
+            window.open('help.html', '_blank');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Добавить тестовое обращение
+        function addTestAppeal() {
+            const testAppeal = {
+                id: Date.now(),
+                appealNumber: generateAppealNumber(),
+                name: 'Тест',
+                surname: 'Пользователь',
+                email: 'test@example.com',
+                topic: 'Тестовое обращение',
+                message: 'Это тестовое обращение для проверки номеров',
+                timestamp: new Date().toISOString(),
+                status: 'new'
+            };
+            
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            appeals.push(testAppeal);
+            localStorage.setItem('contactForms', JSON.stringify(appeals));
+            
+            updateStatus(`✅ Добавлено обращение ${testAppeal.appealNumber}`, 'success');
+            displayAppeals();
+        }
+        
+        // Добавить несколько обращений
+        function addMultipleAppeals() {
+            const topics = ['Вопросы по заказу', 'Доставка', 'Возврат товара', 'Размеры и примерка', 'Оплата'];
+            const names = ['Иван', 'Мария', 'Петр', 'Анна', 'Сергей'];
+            
+            for (let i = 0; i < 5; i++) {
+                const testAppeal = {
+                    id: Date.now() + i,
+                    appealNumber: generateAppealNumber(),
+                    name: names[i],
+                    surname: 'Тестовый',
+                    email: `test${i+1}@example.com`,
+                    topic: topics[i],
+                    message: `Тестовое обращение номер ${i+1}`,
+                    timestamp: new Date().toISOString(),
+                    status: 'new'
+                };
+                
+                const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+                appeals.push(testAppeal);
+                localStorage.setItem('contactForms', JSON.stringify(appeals));
+            }
+            
+            updateStatus('✅ Добавлено 5 обращений', 'success');
+            displayAppeals();
+        }
+        
+        // Отобразить обращения
+        function displayAppeals() {
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const appealsList = document.getElementById('appealsList');
+            
+            if (appeals.length === 0) {
+                appealsList.innerHTML = '<p>Обращений нет</p>';
+                return;
+            }
+            
+            appealsList.innerHTML = appeals.map(appeal => `
+                <div class="appeal-item">
+                    <strong>${appeal.appealNumber || '#' + appeal.id}</strong><br>
+                    <small>${appeal.name} ${appeal.surname} - ${appeal.topic}</small><br>
+                    <small>${new Date(appeal.timestamp).toLocaleDateString('ru-RU')}</small>
+                </div>
+            `).join('');
+        }
+        
+        // Очистить обращения
+        function clearAppeals() {
+            localStorage.removeItem('contactForms');
+            localStorage.removeItem('lastViewedAppealId');
+            updateStatus('🗑️ Все обращения очищены', 'success');
+            displayAppeals();
+        }
+        
+        // Обновить статус
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию номеров обращений', 'info');
+        displayAppeals();
+    </script>
+</body>
+</html> 

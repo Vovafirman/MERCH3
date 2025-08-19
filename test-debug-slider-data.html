@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отладка данных слайдеров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .slider-display {
+            border: 2px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .slider-display img {
+            max-width: 300px;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .image-placeholder {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 48px;
+            font-weight: bold;
+            color: #999;
+            margin: 10px 0;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+        .slider-nav {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .slider-nav button {
+            padding: 8px 16px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .slider-nav button.active {
+            background: #007bff;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .data-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Отладка данных слайдеров</h1>
+    
+    <div class="test-section">
+        <h2>📋 Цель отладки</h2>
+        <div class="status info">
+            <strong>Проверить:</strong> Что происходит с данными при загрузке из localStorage и отображении
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📺 Отображение слайдеров</h2>
+        <div class="slider-nav">
+            <button onclick="showSlider(0)" class="slider-nav-btn">Баннер 1</button>
+            <button onclick="showSlider(1)" class="slider-nav-btn">Баннер 2</button>
+            <button onclick="showSlider(2)" class="slider-nav-btn">Баннер 3</button>
+        </div>
+        
+        <div class="slider-display" id="slider-display">
+            <h3>Текущий слайдер: <span id="current-slider-number">1</span></h3>
+            <div id="slider-image"></div>
+            <h4 id="slider-title">Заголовок слайдера</h4>
+            <p id="slider-description">Описание слайдера</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Отладка</h2>
+        <button onclick="debugLocalStorage()" class="btn">🔍 Проверить localStorage</button>
+        <button onclick="debugBannersArray()" class="btn">🔍 Проверить массив banners</button>
+        <button onclick="debugCurrentSlider()" class="btn">🔍 Проверить текущий слайдер</button>
+        <button onclick="simulateAdminSave()" class="btn btn-success">💾 Симулировать сохранение из админ панели</button>
+        <button onclick="clearStorage()" class="btn btn-warning">🗑️ Очистить localStorage</button>
+        <button onclick="reloadSliders()" class="btn">🔄 Перезагрузить слайдеры</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Данные</h2>
+        <div id="data-display"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Статус</h2>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentSliderIndex = 0;
+        let banners = [];
+
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function updateDataDisplay(data) {
+            const dataDiv = document.getElementById('data-display');
+            dataDiv.innerHTML = `<div class="data-display">${JSON.stringify(data, null, 2)}</div>`;
+        }
+
+        // Дефолтный контент
+        const defaultSliders = [
+            {
+                number: '001',
+                title: 'Осень-Зима \'025-\'026: Легкая куртка из нейлона',
+                description: 'Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона.',
+                image: null,
+                imageNumber: '1'
+            },
+            {
+                number: '002',
+                title: 'Весна-Лето \'026: Футболка из хлопка',
+                description: 'Классическая футболка из 100% хлопка с минималистичным дизайном.',
+                image: null,
+                imageNumber: '2'
+            },
+            {
+                number: '003',
+                title: 'Демисезон: Джинсы премиум качества',
+                description: 'Джинсы из денима премиум качества с современным кроем.',
+                image: null,
+                imageNumber: '3'
+            }
+        ];
+
+        // Загрузка слайдеров из localStorage (ТОЧНО КАК В INDEX.HTML)
+        function loadSlidersFromStorage() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            console.log('🔍 Содержимое localStorage:', content);
+            console.log('🔍 mainContent:', mainContent);
+            
+            // Создаем массив слайдеров с дефолтными значениями
+            banners = [...defaultSliders];
+            
+            console.log('🔍 Массив banners до загрузки:', banners);
+            
+            // Загружаем данные из localStorage - ПРОСТО И ПОНЯТНО
+            Object.keys(mainContent).forEach((bannerKey) => {
+                const banner = mainContent[bannerKey];
+                console.log(`🔍 Загружаем данные для ${bannerKey}:`, banner);
+                
+                if (bannerKey === 'banner4') {
+                    // Баннер 4 не обрабатываем в этом тесте
+                    console.log('🔍 Пропускаем banner4');
+                } else {
+                    // Обновляем слайдеры 1, 2, 3
+                    const bannerIndex = parseInt(bannerKey.replace('banner', '')) - 1;
+                    console.log(`🔍 Индекс для ${bannerKey}: ${bannerIndex}`);
+                    
+                    if (bannerIndex >= 0 && bannerIndex < banners.length) {
+                        console.log(`🔍 Обновляем слайдер ${bannerIndex + 1}`);
+                        console.log(`🔍 Старый title: "${banners[bannerIndex].title}"`);
+                        console.log(`🔍 Новый title: "${banner.title}"`);
+                        console.log(`🔍 Старый description: "${banners[bannerIndex].description}"`);
+                        console.log(`🔍 Новый description: "${banner.description}"`);
+                        console.log(`🔍 Старый image: ${banners[bannerIndex].image ? 'есть' : 'нет'}`);
+                        console.log(`🔍 Новый image: ${banner.image ? 'есть' : 'нет'}`);
+                        
+                        if (banner.title) banners[bannerIndex].title = banner.title;
+                        if (banner.description) banners[bannerIndex].description = banner.description;
+                        if (banner.image) banners[bannerIndex].image = banner.image;
+                        
+                        console.log(`🔍 После обновления:`, banners[bannerIndex]);
+                    } else {
+                        console.log(`🔍 ОШИБКА: Индекс ${bannerIndex} вне диапазона [0, ${banners.length - 1}]`);
+                    }
+                }
+            });
+            
+            console.log('🔍 Массив banners после загрузки:', banners);
+            updateStatus('📖 Слайдеры загружены из localStorage', 'success');
+        }
+
+        // Показать слайдер (ТОЧНО КАК В INDEX.HTML)
+        function showSlider(index) {
+            if (index < 0 || index >= banners.length) {
+                console.log(`🔍 ОШИБКА: Индекс ${index} вне диапазона [0, ${banners.length - 1}]`);
+                return;
+            }
+            
+            currentSliderIndex = index;
+            const slider = banners[index];
+            
+            console.log(`🔍 Показываем слайдер ${index + 1}:`, slider);
+            
+            // Обновляем номер слайдера
+            document.getElementById('current-slider-number').textContent = index + 1;
+            
+            // Обновляем заголовок
+            document.getElementById('slider-title').textContent = slider.title;
+            
+            // Обновляем описание
+            document.getElementById('slider-description').textContent = slider.description;
+            
+            // Обновляем изображение
+            const imageElement = document.getElementById('slider-image');
+            if (slider.image) {
+                console.log(`🔍 Показываем изображение для слайдера ${index + 1}`);
+                imageElement.innerHTML = `<img src="${slider.image}" alt="Слайдер ${index + 1}">`;
+            } else {
+                console.log(`🔍 Показываем заглушку для слайдера ${index + 1}`);
+                imageElement.innerHTML = `<div class="image-placeholder">${slider.imageNumber}</div>`;
+            }
+            
+            // Обновляем активную кнопку навигации
+            document.querySelectorAll('.slider-nav-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            updateStatus(`✅ Показан слайдер ${index + 1}`, 'success');
+        }
+
+        // Отладка localStorage
+        function debugLocalStorage() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            updateDataDisplay({
+                localStorage: content,
+                mainContent: content.main || {},
+                keys: Object.keys(content.main || {})
+            });
+            updateStatus('🔍 Проверен localStorage', 'info');
+        }
+
+        // Отладка массива banners
+        function debugBannersArray() {
+            updateDataDisplay({
+                banners: banners,
+                length: banners.length,
+                currentIndex: currentSliderIndex
+            });
+            updateStatus('🔍 Проверен массив banners', 'info');
+        }
+
+        // Отладка текущего слайдера
+        function debugCurrentSlider() {
+            if (currentSliderIndex >= 0 && currentSliderIndex < banners.length) {
+                updateDataDisplay({
+                    currentSlider: banners[currentSliderIndex],
+                    index: currentSliderIndex
+                });
+                updateStatus('🔍 Проверен текущий слайдер', 'info');
+            } else {
+                updateStatus('❌ Ошибка: неверный индекс текущего слайдера', 'error');
+            }
+        }
+
+        // Симулировать сохранение из админ панели
+        function simulateAdminSave() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+                    if (!content.main) content.main = {};
+                    
+                    // Симулируем сохранение banner3 (как в логах)
+                    content.main.banner3 = {
+                        title: 'ваапвапвп',
+                        description: 'вапвпвпв',
+                        image: e.target.result
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    updateStatus('✅ Симулировано сохранение banner3', 'success');
+                    
+                    // Перезагружаем слайдеры
+                    loadSlidersFromStorage();
+                    showSlider(currentSliderIndex);
+                };
+                reader.readAsDataURL(file);
+            };
+            
+            input.click();
+        }
+
+        // Очистить localStorage
+        function clearStorage() {
+            localStorage.removeItem('pageContent');
+            updateStatus('🗑️ localStorage очищен', 'success');
+            loadSlidersFromStorage();
+            showSlider(0);
+        }
+
+        // Перезагрузить слайдеры
+        function reloadSliders() {
+            loadSlidersFromStorage();
+            showSlider(currentSliderIndex);
+            updateStatus('🔄 Слайдеры перезагружены', 'success');
+        }
+
+        // Инициализация
+        window.addEventListener('load', function() {
+            updateStatus('🚀 Отладка готова к использованию', 'success');
+            loadSlidersFromStorage();
+            showSlider(0);
+        });
+    </script>
+</body>
+</html> 

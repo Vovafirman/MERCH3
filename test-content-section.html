@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест раздела контента</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffffff;
+            font-size: 28px;
+        }
+
+        .test-section {
+            background: #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-section h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .test-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            background: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .test-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            background: #444;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .success {
+            color: #28a745;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .info {
+            color: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тест раздела контента</h1>
+        
+        <div class="test-section">
+            <h2>📋 Проверка localStorage</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="checkLocalStorage()">🔍 Проверить localStorage</button>
+                <button class="test-btn" onclick="clearLocalStorage()">🗑️ Очистить localStorage</button>
+                <button class="test-btn" onclick="addTestData()">➕ Добавить тестовые данные</button>
+            </div>
+            <div class="result" id="localStorageResult">Нажмите кнопку для проверки...</div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 Проверка структуры данных</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="checkDataStructure()">🔍 Проверить структуру</button>
+                <button class="test-btn" onclick="testContentSaving()">💾 Тест сохранения</button>
+            </div>
+            <div class="result" id="structureResult">Нажмите кнопку для проверки...</div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔗 Ссылки на файлы</h2>
+            <div class="test-buttons">
+                <a href="admin.html" class="test-btn" target="_blank">🔧 Админ панель</a>
+                <a href="index.html" class="test-btn" target="_blank">🏠 Главная страница</a>
+                <a href="catalog.html" class="test-btn" target="_blank">📚 Каталог</a>
+                <a href="about.html" class="test-btn" target="_blank">ℹ️ О нас</a>
+                <a href="help.html" class="test-btn" target="_blank">❓ Помощь</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `result ${type}`;
+        }
+
+        function checkLocalStorage() {
+            console.log('🔍 Проверяем localStorage...');
+            
+            const pageContent = localStorage.getItem('pageContent');
+            const contentSize = pageContent ? pageContent.length : 0;
+            const usagePercent = (contentSize / (5 * 1024 * 1024)) * 100; // 5MB limit
+            
+            let result = `📊 Размер localStorage: ${(contentSize / 1024 / 1024).toFixed(2)}MB / 5MB (${usagePercent.toFixed(1)}%)\n\n`;
+            
+            if (pageContent) {
+                try {
+                    const parsed = JSON.parse(pageContent);
+                    result += `✅ pageContent найден:\n`;
+                    result += `📋 Структура:\n`;
+                    
+                    Object.keys(parsed).forEach(page => {
+                        result += `  📄 ${page}:\n`;
+                        Object.keys(parsed[page]).forEach(element => {
+                            const data = parsed[page][element];
+                            result += `    🔸 ${element}: ${data.title ? '✅' : '❌'} (${data.image ? '🖼️' : '❌'})\n`;
+                        });
+                    });
+                    
+                    updateResult('localStorageResult', result, 'success');
+                } catch (error) {
+                    updateResult('localStorageResult', `❌ Ошибка парсинга: ${error.message}`, 'error');
+                }
+            } else {
+                updateResult('localStorageResult', '❌ pageContent не найден в localStorage', 'error');
+            }
+        }
+
+        function clearLocalStorage() {
+            localStorage.removeItem('pageContent');
+            updateResult('localStorageResult', '✅ localStorage очищен', 'success');
+        }
+
+        function addTestData() {
+            const testData = {
+                main: {
+                    banner1: {
+                        title: 'Тестовый баннер 1',
+                        description: 'Описание тестового баннера 1',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAxPC90ZXh0Pjwvc3ZnPg==',
+                        lastUpdated: new Date().toISOString()
+                    },
+                    banner2: {
+                        title: 'Тестовый баннер 2',
+                        description: 'Описание тестового баннера 2',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNDQ0Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAyPC90ZXh0Pjwvc3ZnPg==',
+                        lastUpdated: new Date().toISOString()
+                    },
+                    banner3: {
+                        title: 'Тестовый баннер 3',
+                        description: 'Описание тестового баннера 3',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNTU1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAzPC90ZXh0Pjwvc3ZnPg==',
+                        lastUpdated: new Date().toISOString()
+                    }
+                },
+                'new-arrivals': {
+                    banner1: {
+                        title: 'Новые поступления - Баннер 1',
+                        description: 'Описание новых поступлений 1',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNjY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5ldyBBcnJpdmFscyAxPC90ZXh0Pjwvc3ZnPg==',
+                        lastUpdated: new Date().toISOString()
+                    }
+                }
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(testData));
+            updateResult('localStorageResult', '✅ Тестовые данные добавлены', 'success');
+        }
+
+        function checkDataStructure() {
+            const pageContent = localStorage.getItem('pageContent');
+            if (!pageContent) {
+                updateResult('structureResult', '❌ pageContent не найден', 'error');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(pageContent);
+                let result = '📋 Структура данных:\n\n';
+                
+                Object.keys(parsed).forEach(page => {
+                    result += `📄 Страница: ${page}\n`;
+                    Object.keys(parsed[page]).forEach(element => {
+                        const data = parsed[page][element];
+                        result += `  🔸 ${element}:\n`;
+                        result += `    - Заголовок: ${data.title || '❌'}\n`;
+                        result += `    - Описание: ${data.description || '❌'}\n`;
+                        result += `    - Изображение: ${data.image ? '✅' : '❌'}\n`;
+                        result += `    - Обновлено: ${data.lastUpdated || '❌'}\n\n`;
+                    });
+                });
+                
+                updateResult('structureResult', result, 'success');
+            } catch (error) {
+                updateResult('structureResult', `❌ Ошибка: ${error.message}`, 'error');
+            }
+        }
+
+        function testContentSaving() {
+            // Симулируем сохранение контента как в админ панели
+            const testContent = {
+                title: 'Тестовый заголовок',
+                description: 'Тестовое описание',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNzc3Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPlRlc3Q8L3RleHQ+PC9zdmc+',
+                lastUpdated: new Date().toISOString()
+            };
+            
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!pageContent.test) {
+                pageContent.test = {};
+            }
+            pageContent.test.testElement = testContent;
+            
+            localStorage.setItem('pageContent', JSON.stringify(pageContent));
+            
+            updateResult('structureResult', '✅ Тестовое сохранение выполнено успешно', 'success');
+        }
+
+        // Автоматическая проверка при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLocalStorage();
+        });
+    </script>
+</body>
+</html>

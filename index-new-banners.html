@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦЕНТР КИНО™ - Новая система баннеров</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icon {
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Banner Container */
+        .banner-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Individual Banners */
+        .banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .banner.active {
+            opacity: 1;
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .banner-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .banner-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .banner-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        /* Navigation */
+        .banner-navigation {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .nav-lines {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-line {
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-line:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-line.active {
+            background: #fff;
+            width: 100px;
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-arrow {
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            background: white;
+            color: black;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .cta-button:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Overlay */
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Debug Info */
+        .debug-info {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            max-width: 300px;
+            z-index: 1001;
+        }
+
+        .debug-info h4 {
+            margin: 0 0 10px 0;
+            color: #fff;
+        }
+
+        .debug-info p {
+            margin: 5px 0;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">ЦЕНТР КИНО™</div>
+            <div class="header-icons">
+                <div class="header-icon">☰</div>
+                <div class="header-icon">🔍</div>
+                <div class="header-icon">♡</div>
+                <div class="header-icon">⬇</div>
+                <div class="header-icon">👤</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner Container -->
+    <div class="banner-container">
+        <!-- Banner 1 -->
+        <div class="banner" id="banner1">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <div class="banner-number" id="banner1-number">001</div>
+                <div class="banner-title" id="banner1-title">Осень-Зима '025-'026: Легкая куртка из нейлона</div>
+                <div class="banner-description" id="banner1-description">Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона. Полупрозрачная ткань имеет двойной слой в отдельных областях для улучшения геометрии изделия.</div>
+            </div>
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="banner" id="banner2">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <div class="banner-number" id="banner2-number">002</div>
+                <div class="banner-title" id="banner2-title">Весна-Лето '026: Футболка из хлопка</div>
+                <div class="banner-description" id="banner2-description">Классическая футболка из 100% хлопка с минималистичным дизайном. Идеально подходит для повседневной носки.</div>
+            </div>
+        </div>
+
+        <!-- Banner 3 -->
+        <div class="banner" id="banner3">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <div class="banner-number" id="banner3-number">003</div>
+                <div class="banner-title" id="banner3-title">Демисезон: Джинсы премиум качества</div>
+                <div class="banner-description" id="banner3-description">Джинсы из денима премиум качества с современным кроем. Сочетают в себе комфорт и стиль.</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="banner-navigation">
+            <div class="nav-lines">
+                <div class="nav-line active" onclick="showBanner(1)" title="Баннер 1"></div>
+                <div class="nav-line" onclick="showBanner(2)" title="Баннер 2"></div>
+                <div class="nav-line" onclick="showBanner(3)" title="Баннер 3"></div>
+            </div>
+            <div class="nav-arrows">
+                <div class="nav-arrow" onclick="previousBanner()">‹</div>
+                <div class="nav-arrow" onclick="nextBanner()">›</div>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <button class="cta-button">СМОТРЕТЬ НОВИНКИ →</button>
+    </div>
+
+    <!-- Debug Info -->
+    <div class="debug-info">
+        <h4>🔍 Отладка баннеров</h4>
+        <p><strong>Текущий баннер:</strong> <span id="current-banner-debug">1</span></p>
+        <p><strong>Баннер 1:</strong> <span id="banner1-status">Загружен</span></p>
+        <p><strong>Баннер 2:</strong> <span id="banner2-status">Загружен</span></p>
+        <p><strong>Баннер 3:</strong> <span id="banner3-status">Загружен</span></p>
+        <button onclick="loadContentFromStorage()" style="margin-top: 10px; padding: 5px 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">🔄 Перезагрузить</button>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentBanner = 1;
+        let bannerData = {
+            banner1: {
+                number: '001',
+                title: 'Осень-Зима \'025-\'026: Легкая куртка из нейлона',
+                description: 'Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона. Полупрозрачная ткань имеет двойной слой в отдельных областях для улучшения геометрии изделия.',
+                image: null
+            },
+            banner2: {
+                number: '002',
+                title: 'Весна-Лето \'026: Футболка из хлопка',
+                description: 'Классическая футболка из 100% хлопка с минималистичным дизайном. Идеально подходит для повседневной носки.',
+                image: null
+            },
+            banner3: {
+                number: '003',
+                title: 'Демисезон: Джинсы премиум качества',
+                description: 'Джинсы из денима премиум качества с современным кроем. Сочетают в себе комфорт и стиль.',
+                image: null
+            }
+        };
+
+        // Загрузить контент из localStorage
+        function loadContentFromStorage() {
+            console.log('🔄 Загружаем контент из localStorage...');
+            
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            console.log('📦 Данные из localStorage:', mainContent);
+            
+            // Обновляем данные для каждого баннера отдельно
+            if (mainContent.banner1) {
+                console.log('✅ Обновляем Баннер 1:', mainContent.banner1);
+                bannerData.banner1 = {
+                    number: mainContent.banner1.number || bannerData.banner1.number,
+                    title: mainContent.banner1.title || bannerData.banner1.title,
+                    description: mainContent.banner1.description || bannerData.banner1.description,
+                    image: mainContent.banner1.image || bannerData.banner1.image
+                };
+            }
+            
+            if (mainContent.banner2) {
+                console.log('✅ Обновляем Баннер 2:', mainContent.banner2);
+                bannerData.banner2 = {
+                    number: mainContent.banner2.number || bannerData.banner2.number,
+                    title: mainContent.banner2.title || bannerData.banner2.title,
+                    description: mainContent.banner2.description || bannerData.banner2.description,
+                    image: mainContent.banner2.image || bannerData.banner2.image
+                };
+            }
+            
+            if (mainContent.banner3) {
+                console.log('✅ Обновляем Баннер 3:', mainContent.banner3);
+                bannerData.banner3 = {
+                    number: mainContent.banner3.number || bannerData.banner3.number,
+                    title: mainContent.banner3.title || bannerData.banner3.title,
+                    description: mainContent.banner3.description || bannerData.banner3.description,
+                    image: mainContent.banner3.image || bannerData.banner3.image
+                };
+            }
+            
+            console.log('📋 Финальные данные баннеров:', bannerData);
+            
+            // Обновляем отображение всех баннеров
+            updateAllBanners();
+            
+            // Показываем текущий баннер
+            showBanner(currentBanner);
+        }
+
+        // Обновить все баннеры
+        function updateAllBanners() {
+            // Обновляем баннер 1
+            document.getElementById('banner1-number').textContent = bannerData.banner1.number;
+            document.getElementById('banner1-title').textContent = bannerData.banner1.title;
+            document.getElementById('banner1-description').textContent = bannerData.banner1.description;
+            
+            if (bannerData.banner1.image) {
+                document.getElementById('banner1').style.backgroundImage = `url(${bannerData.banner1.image})`;
+            }
+            
+            // Обновляем баннер 2
+            document.getElementById('banner2-number').textContent = bannerData.banner2.number;
+            document.getElementById('banner2-title').textContent = bannerData.banner2.title;
+            document.getElementById('banner2-description').textContent = bannerData.banner2.description;
+            
+            if (bannerData.banner2.image) {
+                document.getElementById('banner2').style.backgroundImage = `url(${bannerData.banner2.image})`;
+            }
+            
+            // Обновляем баннер 3
+            document.getElementById('banner3-number').textContent = bannerData.banner3.number;
+            document.getElementById('banner3-title').textContent = bannerData.banner3.title;
+            document.getElementById('banner3-description').textContent = bannerData.banner3.description;
+            
+            if (bannerData.banner3.image) {
+                document.getElementById('banner3').style.backgroundImage = `url(${bannerData.banner3.image})`;
+            }
+        }
+
+        // Показать конкретный баннер
+        function showBanner(bannerNumber) {
+            console.log(`🎯 Показываем баннер ${bannerNumber}`);
+            
+            // Скрываем все баннеры
+            document.getElementById('banner1').classList.remove('active');
+            document.getElementById('banner2').classList.remove('active');
+            document.getElementById('banner3').classList.remove('active');
+            
+            // Убираем активный класс со всех навигационных линий
+            document.querySelectorAll('.nav-line').forEach(line => line.classList.remove('active'));
+            
+            // Показываем нужный баннер
+            document.getElementById(`banner${bannerNumber}`).classList.add('active');
+            
+            // Активируем соответствующую навигационную линию
+            document.querySelectorAll('.nav-line')[bannerNumber - 1].classList.add('active');
+            
+            // Обновляем текущий баннер
+            currentBanner = bannerNumber;
+            
+            // Обновляем отладочную информацию
+            document.getElementById('current-banner-debug').textContent = bannerNumber;
+            
+            console.log(`✅ Баннер ${bannerNumber} показан`);
+        }
+
+        // Следующий баннер
+        function nextBanner() {
+            const next = currentBanner === 3 ? 1 : currentBanner + 1;
+            showBanner(next);
+        }
+
+        // Предыдущий баннер
+        function previousBanner() {
+            const prev = currentBanner === 1 ? 3 : currentBanner - 1;
+            showBanner(prev);
+        }
+
+        // Автоматическое переключение (опционально)
+        function startAutoSlide() {
+            setInterval(() => {
+                nextBanner();
+            }, 5000); // Переключаем каждые 5 секунд
+        }
+
+        // Инициализация
+        window.addEventListener('load', function() {
+            console.log('🚀 Инициализация новой системы баннеров');
+            loadContentFromStorage();
+            
+            // Можно включить автопереключение
+            // startAutoSlide();
+        });
+
+        // Обработка клавиш
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                previousBanner();
+            } else if (e.key === 'ArrowRight') {
+                nextBanner();
+            }
+        });
+    </script>
+</body>
+</html> 

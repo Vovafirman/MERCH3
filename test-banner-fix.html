@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест исправления баннеров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .banner-form {
+            display: grid;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .banner-preview {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        .banner-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Тест исправления баннеров</h1>
+    
+    <div class="test-section">
+        <h2>📋 Инструкция</h2>
+        <p>Этот тест поможет проверить, исправлена ли проблема с копированием изображений между баннерами.</p>
+        <ol>
+            <li>Загрузите разные изображения для каждого баннера</li>
+            <li>Введите разные тексты для каждого баннера</li>
+            <li>Сохраните каждый баннер</li>
+            <li>Проверьте, что изображения и тексты сохранились правильно</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Баннер 1</h2>
+        <form class="banner-form">
+            <div class="form-group">
+                <label>Изображение:</label>
+                <input type="file" id="banner1-image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Заголовок:</label>
+                <input type="text" id="banner1-title" placeholder="Заголовок баннера 1">
+            </div>
+            <div class="form-group">
+                <label>Описание:</label>
+                <textarea id="banner1-description" rows="3" placeholder="Описание баннера 1"></textarea>
+            </div>
+            <button type="button" onclick="saveBanner1()" class="btn btn-success">💾 Сохранить Баннер 1</button>
+        </form>
+        <div class="banner-preview" id="banner1-preview">
+            <h4>Предварительный просмотр:</h4>
+            <div id="banner1-preview-content">Нет данных</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Баннер 2</h2>
+        <form class="banner-form">
+            <div class="form-group">
+                <label>Изображение:</label>
+                <input type="file" id="banner2-image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Заголовок:</label>
+                <input type="text" id="banner2-title" placeholder="Заголовок баннера 2">
+            </div>
+            <div class="form-group">
+                <label>Описание:</label>
+                <textarea id="banner2-description" rows="3" placeholder="Описание баннера 2"></textarea>
+            </div>
+            <button type="button" onclick="saveBanner2()" class="btn btn-success">💾 Сохранить Баннер 2</button>
+        </form>
+        <div class="banner-preview" id="banner2-preview">
+            <h4>Предварительный просмотр:</h4>
+            <div id="banner2-preview-content">Нет данных</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Баннер 3</h2>
+        <form class="banner-form">
+            <div class="form-group">
+                <label>Изображение:</label>
+                <input type="file" id="banner3-image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Заголовок:</label>
+                <input type="text" id="banner3-title" placeholder="Заголовок баннера 3">
+            </div>
+            <div class="form-group">
+                <label>Описание:</label>
+                <textarea id="banner3-description" rows="3" placeholder="Описание баннера 3"></textarea>
+            </div>
+            <button type="button" onclick="saveBanner3()" class="btn btn-success">💾 Сохранить Баннер 3</button>
+        </form>
+        <div class="banner-preview" id="banner3-preview">
+            <h4>Предварительный просмотр:</h4>
+            <div id="banner3-preview-content">Нет данных</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Баннер 4</h2>
+        <form class="banner-form">
+            <div class="form-group">
+                <label>Изображение:</label>
+                <input type="file" id="banner4-image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Номер:</label>
+                <input type="text" id="banner4-number" placeholder="+ 001">
+            </div>
+            <div class="form-group">
+                <label>Заголовок:</label>
+                <input type="text" id="banner4-title" placeholder="Заголовок баннера 4">
+            </div>
+            <button type="button" onclick="saveBanner4()" class="btn btn-success">💾 Сохранить Баннер 4</button>
+        </form>
+        <div class="banner-preview" id="banner4-preview">
+            <h4>Предварительный просмотр:</h4>
+            <div id="banner4-preview-content">Нет данных</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔄 Управление</h2>
+        <button onclick="loadAllBanners()" class="btn">📖 Загрузить все баннеры</button>
+        <button onclick="clearAllBanners()" class="btn btn-danger">🗑️ Очистить все баннеры</button>
+        <button onclick="checkStorage()" class="btn">🔍 Проверить localStorage</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Статус</h2>
+        <div id="status"></div>
+        <div id="storage-info"></div>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function updatePreview(bannerNumber) {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            const banner = mainContent[`banner${bannerNumber}`];
+            const previewDiv = document.getElementById(`banner${bannerNumber}-preview-content`);
+            
+            if (banner) {
+                let previewHTML = '';
+                if (banner.image) {
+                    previewHTML += `<img src="${banner.image}" alt="Banner ${bannerNumber}">`;
+                }
+                if (banner.title) {
+                    previewHTML += `<p><strong>Заголовок:</strong> ${banner.title}</p>`;
+                }
+                if (banner.description) {
+                    previewHTML += `<p><strong>Описание:</strong> ${banner.description}</p>`;
+                }
+                if (banner.number) {
+                    previewHTML += `<p><strong>Номер:</strong> ${banner.number}</p>`;
+                }
+                if (!previewHTML) {
+                    previewHTML = 'Нет данных';
+                }
+                previewDiv.innerHTML = previewHTML;
+            } else {
+                previewDiv.innerHTML = 'Нет данных';
+            }
+        }
+
+        function saveBanner(bannerNumber) {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            const imageFile = document.getElementById(`banner${bannerNumber}-image`).files[0];
+            const title = document.getElementById(`banner${bannerNumber}-title`).value;
+            const description = document.getElementById(`banner${bannerNumber}-description`)?.value || '';
+            const number = document.getElementById(`banner${bannerNumber}-number`)?.value || '';
+            
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    content.main[`banner${bannerNumber}`] = {
+                        image: e.target.result,
+                        title: title,
+                        description: description,
+                        number: number
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    updateStatus(`✅ Баннер ${bannerNumber} сохранен с изображением`, 'success');
+                    updatePreview(bannerNumber);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                // Сохраняем только текст, сохраняя существующее изображение
+                const existingContent = content.main[`banner${bannerNumber}`] || {};
+                content.main[`banner${bannerNumber}`] = {
+                    image: existingContent.image || null,
+                    title: title,
+                    description: description,
+                    number: number
+                };
+                
+                localStorage.setItem('pageContent', JSON.stringify(content));
+                updateStatus(`✅ Баннер ${bannerNumber} сохранен (без нового изображения)`, 'success');
+                updatePreview(bannerNumber);
+            }
+        }
+
+        function saveBanner1() { saveBanner(1); }
+        function saveBanner2() { saveBanner(2); }
+        function saveBanner3() { saveBanner(3); }
+        function saveBanner4() { saveBanner(4); }
+
+        function loadAllBanners() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            for (let i = 1; i <= 4; i++) {
+                const banner = mainContent[`banner${i}`];
+                if (banner) {
+                    if (banner.title) document.getElementById(`banner${i}-title`).value = banner.title;
+                    if (banner.description) {
+                        const descElement = document.getElementById(`banner${i}-description`);
+                        if (descElement) descElement.value = banner.description;
+                    }
+                    if (banner.number) {
+                        const numElement = document.getElementById(`banner${i}-number`);
+                        if (numElement) numElement.value = banner.number;
+                    }
+                }
+                updatePreview(i);
+            }
+            
+            updateStatus('📖 Все баннеры загружены', 'success');
+        }
+
+        function clearAllBanners() {
+            localStorage.removeItem('pageContent');
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`banner${i}-title`).value = '';
+                const descElement = document.getElementById(`banner${i}-description`);
+                if (descElement) descElement.value = '';
+                const numElement = document.getElementById(`banner${i}-number`);
+                if (numElement) numElement.value = '';
+                updatePreview(i);
+            }
+            updateStatus('🗑️ Все баннеры очищены', 'success');
+        }
+
+        function checkStorage() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const storageInfo = document.getElementById('storage-info');
+            storageInfo.innerHTML = `<pre>${JSON.stringify(content, null, 2)}</pre>`;
+            updateStatus('🔍 localStorage проверен', 'success');
+        }
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', function() {
+            loadAllBanners();
+            updateStatus('🚀 Тест готов к использованию', 'success');
+        });
+    </script>
+</body>
+</html> 

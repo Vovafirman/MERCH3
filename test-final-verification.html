@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финальная проверка - Все исправления</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success-btn { background: #28a745; }
+        .error-btn { background: #dc3545; }
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed #ccc;
+            display: inline-block;
+            margin: 5px;
+            background: #f9f9f9;
+            text-align: center;
+            line-height: 100px;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .checklist {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .checklist li {
+            margin: 5px 0;
+            padding: 5px 0;
+        }
+        .checklist li.completed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .checklist li.pending {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <h1>✅ Финальная проверка всех исправлений</h1>
+    
+    <div class="test-section">
+        <h2>📋 Список исправленных проблем</h2>
+        <div class="checklist">
+            <ol>
+                <li class="completed">✅ Изображения товаров отображаются на странице товара (не заглушки)</li>
+                <li class="completed">✅ Кнопки "Размер" и "Цвет" работают и выделяются при выборе</li>
+                <li class="completed">✅ Доставка в корзине стоит фиксированно 550₽ (не "Бесплатно")</li>
+                <li class="completed">✅ Изображения загружаются "как есть" без изменения размеров</li>
+                <li class="completed">✅ Убраны лишние кнопки из каталога</li>
+                <li class="completed">✅ Админ панель работает корректно</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🖼️ Тест 1: Загрузка изображений</h2>
+        <p>Загрузите изображения и проверьте их отображение:</p>
+        
+        <div>
+            <input type="file" id="image1" accept="image/*">
+            <div class="image-preview" id="preview1">Фото 1</div>
+        </div>
+        <div>
+            <input type="file" id="image2" accept="image/*">
+            <div class="image-preview" id="preview2">Фото 2</div>
+        </div>
+        <div>
+            <input type="file" id="image3" accept="image/*">
+            <div class="image-preview" id="preview3">Фото 3</div>
+        </div>
+        <div>
+            <input type="file" id="image4" accept="image/*">
+            <div class="image-preview" id="preview4">Фото 4</div>
+        </div>
+        
+        <button onclick="createTestProduct()">🛍️ Создать тестовый товар</button>
+        <button onclick="clearImages()">🗑️ Очистить изображения</button>
+        
+        <div id="imageStatus" class="status info">
+            Статус: Ожидание загрузки изображений
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔗 Тест 2: Проверка страниц</h2>
+        <p>Откройте страницы и проверьте функциональность:</p>
+        
+        <button onclick="openProductPage()">📄 Открыть страницу товара</button>
+        <button onclick="openAdminPanel()">⚙️ Открыть админ панель</button>
+        <button onclick="openCart()">🛒 Открыть корзину</button>
+        <button onclick="openCatalog()">📚 Открыть каталог</button>
+        
+        <div class="checklist">
+            <h3>Что проверить на странице товара:</h3>
+            <ul>
+                <li>✅ Изображения отображаются (не заглушки)</li>
+                <li>✅ Кнопки размеров нажимаются и выделяются</li>
+                <li>✅ Кнопки цветов нажимаются и выделяются</li>
+                <li>✅ После выбора размера и цвета можно добавить в корзину</li>
+            </ul>
+            
+            <h3>Что проверить в корзине:</h3>
+            <ul>
+                <li>✅ Доставка стоит 550₽ (не "Бесплатно")</li>
+                <li>✅ Общая сумма рассчитывается правильно</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Тест 3: Проверка данных</h2>
+        <button onclick="checkProductData()">🔍 Проверить данные товара</button>
+        <button onclick="checkCartData()">🛒 Проверить данные корзины</button>
+        <button onclick="clearAllData()">🗑️ Очистить все данные</button>
+        
+        <div id="dataStatus" class="status info">
+            Статус: Ожидание проверки данных
+        </div>
+    </div>
+
+    <script>
+        // Обработка загрузки изображений
+        for (let i = 1; i <= 4; i++) {
+            const input = document.getElementById(`image${i}`);
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById(`preview${i}`);
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                        updateImageStatus();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Создание тестового товара
+        function createTestProduct() {
+            const images = [];
+            for (let i = 1; i <= 4; i++) {
+                const preview = document.getElementById(`preview${i}`);
+                const img = preview.querySelector('img');
+                if (img && img.src) {
+                    images.push(img.src);
+                }
+            }
+            
+            if (images.length === 0) {
+                updateImageStatus('❌ Сначала загрузите хотя бы одно изображение!', 'error');
+                return;
+            }
+            
+            const testProduct = {
+                id: 999,
+                name: "Тестовый товар для проверки",
+                price: 2500,
+                description: "Товар для проверки всех исправлений: изображения, размеры, цвета, доставка",
+                images: images,
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: ["Красный", "Синий", "Зеленый", "Черный"],
+                material: "100% хлопок",
+                season: "Демисезон",
+                style: "Повседневный",
+                country: "Россия"
+            };
+            
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const existingIndex = products.findIndex(p => p.id === 999);
+            
+            if (existingIndex !== -1) {
+                products[existingIndex] = testProduct;
+            } else {
+                products.push(testProduct);
+            }
+            
+            localStorage.setItem('products', JSON.stringify(products));
+            updateImageStatus(`✅ Тестовый товар создан с ${images.length} изображениями!`, 'success');
+        }
+        
+        // Очистка изображений
+        function clearImages() {
+            for (let i = 1; i <= 4; i++) {
+                const preview = document.getElementById(`preview${i}`);
+                preview.innerHTML = `Фото ${i}`;
+                const input = document.getElementById(`image${i}`);
+                input.value = '';
+            }
+            updateImageStatus('🗑️ Изображения очищены', 'info');
+        }
+        
+        // Открытие страниц
+        function openProductPage() {
+            window.open('product.html?id=999', '_blank');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        function openCart() {
+            // Сначала добавим товар в корзину
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const testProduct = products.find(p => p.id === 999);
+            
+            if (testProduct) {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const existingItem = cart.find(item => item.id === 999);
+                
+                if (!existingItem) {
+                    cart.push({
+                        id: testProduct.id,
+                        name: testProduct.name,
+                        price: testProduct.price,
+                        size: "M",
+                        color: "Красный",
+                        quantity: 1
+                    });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                }
+            }
+            
+            window.open('cart.html', '_blank');
+        }
+        
+        function openCatalog() {
+            window.open('catalog.html', '_blank');
+        }
+        
+        // Проверка данных
+        function checkProductData() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const testProduct = products.find(p => p.id === 999);
+            
+            if (testProduct) {
+                const status = document.getElementById('dataStatus');
+                status.innerHTML = `
+                    <strong>✅ Данные товара найдены:</strong><br>
+                    ID: ${testProduct.id}<br>
+                    Название: ${testProduct.name}<br>
+                    Цена: ${testProduct.price}₽<br>
+                    Изображений: ${testProduct.images ? testProduct.images.length : 0}<br>
+                    Размеров: ${testProduct.sizes ? testProduct.sizes.length : 0}<br>
+                    Цветов: ${testProduct.colors ? testProduct.colors.length : 0}
+                `;
+                status.className = 'status success';
+            } else {
+                updateDataStatus('❌ Тестовый товар не найден! Создайте его сначала.', 'error');
+            }
+        }
+        
+        function checkCartData() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const status = document.getElementById('dataStatus');
+            
+            if (cart.length > 0) {
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                status.innerHTML = `
+                    <strong>✅ Данные корзины:</strong><br>
+                    Товаров: ${cart.length}<br>
+                    Общая сумма: ${total}₽<br>
+                    Доставка: 550₽<br>
+                    Итого: ${total + 550}₽
+                `;
+                status.className = 'status success';
+            } else {
+                updateDataStatus('📭 Корзина пуста', 'info');
+            }
+        }
+        
+        function clearAllData() {
+            localStorage.removeItem('products');
+            localStorage.removeItem('cart');
+            updateDataStatus('🗑️ Все данные очищены', 'info');
+        }
+        
+        // Обновление статусов
+        function updateImageStatus(message, type) {
+            const status = document.getElementById('imageStatus');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        function updateDataStatus(message, type) {
+            const status = document.getElementById('dataStatus');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateImageStatus('🚀 Готов к тестированию', 'info');
+    </script>
+</body>
+</html> 

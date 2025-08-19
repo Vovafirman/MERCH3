@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест сохранения товара</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Тест сохранения товара</h1>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label for="productId">ID товара:</label>
+                <input type="number" id="productId" value="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="productName">Название:</label>
+                <input type="text" id="productName" value="Тестовый товар" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="productPrice">Цена:</label>
+                <input type="number" id="productPrice" value="1000" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="productDescription">Описание:</label>
+                <textarea id="productDescription" rows="3">Описание тестового товара</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="productSizes">Размеры (через запятую):</label>
+                <input type="text" id="productSizes" value="S, M, L">
+            </div>
+            
+            <div class="form-group">
+                <label for="productColors">Цвета (через запятую):</label>
+                <input type="text" id="productColors" value="Красный, Синий">
+            </div>
+            
+            <div class="form-group">
+                <label for="productImages">Изображения (через запятую):</label>
+                <input type="text" id="productImages" value="https://via.placeholder.com/400x500/ff0000/ffffff?text=IMG1,https://via.placeholder.com/400x500/0000ff/ffffff?text=IMG2">
+            </div>
+            
+            <button type="button" onclick="testSaveProduct()">💾 Сохранить товар</button>
+            <button type="button" onclick="clearProducts()">🗑️ Очистить все товары</button>
+            <button type="button" onclick="showProducts()">📋 Показать товары</button>
+        </form>
+        
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        function testSaveProduct() {
+            try {
+                console.log('Тестируем сохранение товара...');
+                
+                // Получаем данные из формы
+                const productData = {
+                    id: parseInt(document.getElementById('productId').value),
+                    article: 'TEST' + document.getElementById('productId').value,
+                    name: document.getElementById('productName').value,
+                    description: document.getElementById('productDescription').value,
+                    price: parseInt(document.getElementById('productPrice').value),
+                    category: 'test-category',
+                    material: 'Тестовый материал',
+                    season: 'Все сезоны',
+                    style: 'Тестовый стиль',
+                    country: 'Тестовая страна',
+                    sizes: document.getElementById('productSizes').value ? 
+                           document.getElementById('productSizes').value.split(',').map(s => s.trim()).filter(s => s) : [],
+                    colors: document.getElementById('productColors').value ? 
+                           document.getElementById('productColors').value.split(',').map(s => s.trim()).filter(s => s) : [],
+                    images: document.getElementById('productImages').value ? 
+                           document.getElementById('productImages').value.split(',').map(s => s.trim()).filter(s => s) : [],
+                    washing: 'Стирать при 30°C',
+                    composition: '100% тест',
+                    care: 'Бережный уход'
+                };
+                
+                console.log('Данные товара:', productData);
+                
+                // Валидация
+                if (!productData.id || !productData.name || !productData.price) {
+                    showResult('Ошибка: заполните обязательные поля (ID, название, цена)', 'error');
+                    return;
+                }
+                
+                // Сохраняем в localStorage
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                
+                // Проверяем, есть ли уже товар с таким ID
+                const existingIndex = products.findIndex(p => p.id === productData.id);
+                if (existingIndex !== -1) {
+                    // Обновляем существующий
+                    products[existingIndex] = productData;
+                    showResult('Товар успешно обновлен!', 'success');
+                } else {
+                    // Добавляем новый
+                    products.push(productData);
+                    showResult('Товар успешно добавлен!', 'success');
+                }
+                
+                localStorage.setItem('products', JSON.stringify(products));
+                console.log('Товар сохранен в localStorage');
+                
+            } catch (error) {
+                console.error('Ошибка при сохранении товара:', error);
+                showResult('Ошибка при сохранении: ' + error.message, 'error');
+            }
+        }
+        
+        function clearProducts() {
+            localStorage.removeItem('products');
+            showResult('Все товары удалены!', 'success');
+        }
+        
+        function showProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            if (products.length === 0) {
+                showResult('Товаров нет', 'error');
+                return;
+            }
+            
+            const productsList = products.map(p => 
+                `ID: ${p.id}, Название: ${p.name}, Цена: ${p.price}₽, Размеры: [${p.sizes.join(', ')}], Цвета: [${p.colors.join(', ')}]`
+            ).join('\n');
+            
+            showResult('Товары в localStorage:\n' + productsList, 'success');
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+        }
+        
+        // Показываем текущие товары при загрузке
+        window.onload = function() {
+            showProducts();
+        };
+    </script>
+</body>
+</html> 

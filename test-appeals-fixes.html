@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест исправлений обращений</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .problem {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .fix {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест исправлений обращений</h1>
+    
+    <div class="test-section">
+        <h2>📋 Проблемы и исправления</h2>
+        
+        <div class="problem">
+            <h3>❌ Проблема 1: Модальное окно не появляется</h3>
+            <p><strong>Проблема:</strong> После отправки обращения модальное окно не появляется</p>
+            <p><strong>Причина:</strong> Функция вызывалась как метод формы `this.showAppealSuccessModal()`</p>
+            <p><strong>Исправление:</strong> Изменено на глобальный вызов `showAppealSuccessModal()`</p>
+        </div>
+        
+        <div class="problem">
+            <h3>❌ Проблема 2: Уведомления не работают</h3>
+            <p><strong>Проблема:</strong> Красный кружок с цифрой не появляется в админ панели</p>
+            <p><strong>Причина:</strong> `lastViewedAppealId` устанавливался равным максимальному ID при каждой инициализации</p>
+            <p><strong>Исправление:</strong> Добавлена проверка сохраненного значения в localStorage</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>1. Тест модального окна</h2>
+        <button onclick="testModal()" class="success">🎭 Тест модального окна</button>
+        <button onclick="openHelpPage()">📄 Открыть страницу помощи</button>
+        
+        <div class="fix">
+            <h3>✅ Что исправлено:</h3>
+            <ul>
+                <li>Функция `showAppealSuccessModal()` теперь вызывается глобально</li>
+                <li>Модальное окно должно появляться после отправки формы</li>
+                <li>Кнопки "Главное меню" и "Каталог" работают</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Тест уведомлений</h2>
+        <button onclick="createTestAppeal()" class="success">📝 Создать тестовое обращение</button>
+        <button onclick="openAdminPanel()">⚙️ Открыть админ панель</button>
+        <button onclick="debugNotifications()">🐛 Отладка уведомлений</button>
+        
+        <div class="fix">
+            <h3>✅ Что исправлено:</h3>
+            <ul>
+                <li>Добавлена проверка сохраненного `lastViewedAppealId` в localStorage</li>
+                <li>При первой загрузке устанавливается правильное значение</li>
+                <li>Уведомления должны появляться для новых обращений</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Инструкции по тестированию</h2>
+        
+        <h3>Тест модального окна:</h3>
+        <ol>
+            <li>Нажмите "Тест модального окна" - должно появиться модальное окно</li>
+            <li>Откройте страницу помощи и отправьте форму</li>
+            <li>Должно появиться модальное окно с кнопками</li>
+        </ol>
+        
+        <h3>Тест уведомлений:</h3>
+        <ol>
+            <li>Создайте тестовое обращение</li>
+            <li>Откройте админ панель</li>
+            <li>Проверьте, есть ли красный кружок на кнопке "Обращения"</li>
+            <li>Перейдите в раздел "Обращения" - уведомление должно исчезнуть</li>
+        </ol>
+        
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+
+    <script>
+        // Тест модального окна
+        function testModal() {
+            showAppealSuccessModal();
+            updateStatus('✅ Модальное окно должно появиться', 'success');
+        }
+        
+        // Создание тестового обращения
+        function createTestAppeal() {
+            const appealData = {
+                id: Date.now(),
+                name: "Тестовый",
+                surname: "Пользователь",
+                email: "test@example.com",
+                topic: "Тестирование",
+                message: "Это тестовое обращение для проверки уведомлений",
+                timestamp: new Date().toISOString(),
+                status: 'new'
+            };
+            
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            appeals.push(appealData);
+            localStorage.setItem('contactForms', JSON.stringify(appeals));
+            
+            updateStatus(`✅ Тестовое обращение создано! ID: ${appealData.id}`, 'success');
+        }
+        
+        // Отладка уведомлений
+        function debugNotifications() {
+            const appeals = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const lastViewed = parseInt(localStorage.getItem('lastViewedAppealId') || '0');
+            
+            console.log('🔍 Отладка уведомлений:');
+            console.log('Все обращения:', appeals);
+            console.log('Последнее просмотренное ID:', lastViewed);
+            
+            if (appeals.length > 0) {
+                const maxId = Math.max(...appeals.map(a => a.id));
+                console.log('Максимальный ID:', maxId);
+                
+                const newAppeals = appeals.filter(appeal => appeal.id > lastViewed);
+                console.log('Новые обращения:', newAppeals);
+                console.log('Количество новых обращений:', newAppeals.length);
+                
+                if (newAppeals.length > 0) {
+                    updateStatus(`🐛 Найдено ${newAppeals.length} новых обращений для уведомления`, 'info');
+                } else {
+                    updateStatus('🐛 Новых обращений для уведомления не найдено', 'info');
+                }
+            }
+        }
+        
+        // Открытие страниц
+        function openHelpPage() {
+            window.open('help.html', '_blank');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Функция модального окна (копия из help.html)
+        function showAppealSuccessModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div class="appeal-success-modal" id="appealSuccessModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>СПАСИБО ЗА ОБРАЩЕНИЕ</h2>
+                        </div>
+                        <div class="modal-body">
+                            <p>В ближайшее время с вами свяжется наш специалист!</p>
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="modal-btn primary" onclick="window.location.href='index.html'">
+                                Главное меню
+                            </button>
+                            <button class="modal-btn secondary" onclick="window.location.href='catalog.html'">
+                                Каталог
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+            // Add modal styles if not already present
+            if (!document.getElementById('appealSuccessModalStyles')) {
+                const styles = document.createElement('style');
+                styles.id = 'appealSuccessModalStyles';
+                styles.textContent = `
+                    .appeal-success-modal {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0, 0, 0, 0.8);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        z-index: 10000;
+                        animation: fadeIn 0.3s ease;
+                    }
+
+                    .appeal-success-modal .modal-content {
+                        background: white;
+                        padding: 40px;
+                        border-radius: 10px;
+                        text-align: center;
+                        max-width: 400px;
+                        width: 90%;
+                        animation: slideIn 0.3s ease;
+                    }
+
+                    .appeal-success-modal .modal-header h2 {
+                        color: #000000;
+                        margin-bottom: 20px;
+                        font-size: 24px;
+                    }
+
+                    .appeal-success-modal .modal-body {
+                        margin-bottom: 30px;
+                    }
+
+                    .appeal-success-modal .modal-body p {
+                        margin: 10px 0;
+                        font-size: 16px;
+                        color: #000000;
+                    }
+
+                    .appeal-success-modal .modal-buttons {
+                        display: flex;
+                        gap: 15px;
+                        justify-content: center;
+                    }
+
+                    .appeal-success-modal .modal-btn {
+                        padding: 12px 24px;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        font-size: 16px;
+                        transition: all 0.3s;
+                    }
+
+                    .appeal-success-modal .modal-btn.primary {
+                        background: #000000;
+                        color: white;
+                    }
+
+                    .appeal-success-modal .modal-btn.primary:hover {
+                        background: #333333;
+                    }
+
+                    .appeal-success-modal .modal-btn.secondary {
+                        background: #ffffff;
+                        color: #000000;
+                        border: 1px solid #000000;
+                    }
+
+                    .appeal-success-modal .modal-btn.secondary:hover {
+                        background: #f8f9fa;
+                    }
+
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+
+                    @keyframes slideIn {
+                        from { transform: translateY(-50px); opacity: 0; }
+                        to { transform: translateY(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+        }
+        
+        // Обновление статуса
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию исправлений', 'info');
+    </script>
+</body>
+</html> 

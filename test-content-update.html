@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест обновления контента на главной</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .preview {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        .preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔄 Тест обновления контента на главной</h1>
+    
+    <div class="test-section">
+        <h2>📋 Что добавлено:</h2>
+        <ul>
+            <li>✅ Система слайдера с 3 баннерами (1-3) + нижний баннер (4)</li>
+            <li>✅ Каждый баннер показывает свой уникальный контент</li>
+            <li>✅ Баннер 1: заглушка "1" + заголовок + описание</li>
+            <li>✅ Баннер 2: заглушка "2" + заголовок + описание</li>
+            <li>✅ Баннер 3: заглушка "3" + заголовок + описание</li>
+            <li>✅ Баннер 4: управляет нижним баннером "ЦЕНТР КИНО SOUND"</li>
+            <li>✅ Навигационные стрелки для переключения между баннерами 1-3</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Тестирование:</h2>
+        <button onclick="openMainPage()" class="success">🏠 Открыть главную страницу</button>
+        <button onclick="openAdminPanel()" class="success">⚙️ Открыть админ панель</button>
+        <button onclick="addTestContent()" class="success">➕ Добавить тестовый контент</button>
+        <button onclick="checkContent()">🔍 Проверить контент</button>
+        <button onclick="clearContent()" class="error">🗑️ Очистить контент</button>
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Предварительный просмотр контента:</h2>
+        <div id="contentPreview">Загрузка...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Инструкции:</h2>
+        <ol>
+            <li>Нажмите "Добавить тестовый контент" для создания примера</li>
+            <li>Откройте главную страницу и проверьте слайдер</li>
+            <li>Используйте стрелки ‹ › для переключения между баннерами 1-3</li>
+            <li>Каждый баннер показывает свой уникальный контент:
+                <ul>
+                    <li><strong>Банер 1:</strong> Заглушка "1" + свой заголовок + описание</li>
+                    <li><strong>Банер 2:</strong> Заглушка "2" + свой заголовок + описание</li>
+                    <li><strong>Банер 3:</strong> Заглушка "3" + свой заголовок + описание</li>
+                </ul>
+            </li>
+            <li>Прокрутите вниз до секции "ЦЕНТР КИНО SOUND" (Банер 4)</li>
+            <li>Откройте админ панель → раздел "Контент" → "Главная"</li>
+            <li>Редактируйте баннеры:
+                <ul>
+                    <li><strong>Банер 1-3:</strong> Заголовок и описание для слайдера</li>
+                    <li><strong>Банер 4 (Нижний):</strong> Номер и заголовок для секции "ЦЕНТР КИНО SOUND"</li>
+                </ul>
+            </li>
+            <li>Сохраните изменения и обновите главную страницу</li>
+        </ol>
+    </div>
+
+    <script>
+        // Открыть главную страницу
+        function openMainPage() {
+            window.open('index.html', '_blank');
+        }
+        
+        // Открыть админ панель
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Добавить тестовый контент
+        function addTestContent() {
+            const testContent = {
+                main: {
+                    banner1: {
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAxPC90ZXh0Pjwvc3ZnPg==',
+                        title: 'ОСЕНЬ-ЗИМА \'025-\'026: ЛЕГКАЯ КУРТКА ИЗ НЕЙЛОНА',
+                        description: 'Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона. Полупрозрачная ткань имеет двойной слой в отдельных областях для улучшения геометрии изделия.'
+                    },
+                    banner2: {
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjY2NjIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAyPC90ZXh0Pjwvc3ZnPg==',
+                        title: 'НОВЫЕ ПОСТУПЛЕНИЯ: СПОРТИВНАЯ КОЛЛЕКЦИЯ',
+                        description: 'Откройте для себя нашу новую спортивную коллекцию, созданную для активного образа жизни. Инновационные материалы и современный дизайн.'
+                    },
+                    banner3: {
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjYWFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAzPC90ZXh0Pjwvc3ZnPg==',
+                        title: 'ЭКСКЛЮЗИВНАЯ КОЛЛЕКЦИЯ: ПРЕМИУМ МАТЕРИАЛЫ',
+                        description: 'Коллекция из эксклюзивных материалов высочайшего качества. Уникальные дизайны и непревзойденное качество исполнения.'
+                    },
+                    banner4: {
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjOTk5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciA0PC90ZXh0Pjwvc3ZnPg==',
+                        number: '+ 001',
+                        title: 'ЦЕНТР КИНО SOUND'
+                    }
+                }
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(testContent));
+            updateStatus('✅ Тестовый контент добавлен!', 'success');
+            displayContentPreview();
+        }
+        
+        // Проверить контент
+        function checkContent() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            const banner1 = mainContent.banner1;
+            
+            if (banner1) {
+                updateStatus(`📊 Контент найден: ${banner1.title ? 'Заголовок ✓' : 'Заголовок ✗'}, ${banner1.description ? 'Описание ✓' : 'Описание ✗'}, ${banner1.image ? 'Изображение ✓' : 'Изображение ✗'}`, 'success');
+            } else {
+                updateStatus('❌ Контент не найден', 'error');
+            }
+        }
+        
+        // Очистить контент
+        function clearContent() {
+            localStorage.removeItem('pageContent');
+            updateStatus('🗑️ Контент очищен', 'success');
+            displayContentPreview();
+        }
+        
+        // Отобразить предварительный просмотр контента
+        function displayContentPreview() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            const preview = document.getElementById('contentPreview');
+            
+            let previewHTML = '<h4>Баннеры главной страницы:</h4>';
+            
+            for (let i = 1; i <= 4; i++) {
+                const bannerKey = `banner${i}`;
+                const banner = mainContent[bannerKey];
+                
+                previewHTML += `
+                    <div class="preview">
+                        <h5>Банер ${i}${i === 4 ? ' (Нижний)' : ''}</h5>
+                        ${banner && banner.image ? `<img src="${banner.image}" alt="Preview ${i}">` : '<p>Изображение: Заглушка</p>'}
+                        ${i === 4 ? `
+                        <p><strong>Номер:</strong> ${banner && banner.number ? banner.number : 'Не задан'}</p>
+                        <p><strong>Заголовок:</strong> ${banner && banner.title ? banner.title : 'Не задан'}</p>
+                        ` : `
+                        <p><strong>Заголовок:</strong> ${banner && banner.title ? banner.title : 'Не задан'}</p>
+                        <p><strong>Описание:</strong> ${banner && banner.description ? banner.description : 'Не задано'}</p>
+                        `}
+                    </div>
+                `;
+            }
+            
+            preview.innerHTML = previewHTML;
+        }
+        
+        // Обновить статус
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию обновления контента', 'info');
+        displayContentPreview();
+    </script>
+</body>
+</html> 

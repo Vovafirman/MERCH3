@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест баннеров</title>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .test-button {
+            background: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .test-button:hover {
+            background: #0056b3;
+        }
+
+        .banner-preview {
+            background: #444;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+
+        .banner-preview h3 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .banner-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .status {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info { color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тест баннеров главной страницы</h1>
+        
+        <div class="status info">
+            Этот тест проверяет, правильно ли сохраняются и загружаются данные баннеров
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Тестовые данные</h3>
+            <button class="test-button" onclick="addTestData()">Добавить тестовые данные</button>
+            <button class="test-button" onclick="clearTestData()">Очистить данные</button>
+            <button class="test-button" onclick="showCurrentData()">Показать текущие данные</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Предварительный просмотр баннеров</h3>
+            <div id="bannerPreviews"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Проверка структуры данных</h3>
+            <div id="dataStructure"></div>
+        </div>
+
+        <div class="status">
+            <p><strong>Ожидаемый результат:</strong></p>
+            <ul>
+                <li>✅ Данные сохраняются в правильной структуре</li>
+                <li>✅ Каждый баннер имеет свой номер (001, 002, 003, 004)</li>
+                <li>✅ Изображения отображаются корректно</li>
+                <li>✅ Данные загружаются без ошибок</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Тестовые данные для баннеров
+        const testBannerData = {
+            banner1: {
+                number: '001',
+                title: 'Тестовый баннер 1 - Новые поступления',
+                description: 'Это тестовое описание для первого баннера. Здесь может быть информация о новых товарах.',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAxPC90ZXh0Pjwvc3ZnPg=='
+            },
+            banner2: {
+                number: '002',
+                title: 'Тестовый баннер 2 - Популярные товары',
+                description: 'Описание для второго баннера. Здесь может быть информация о популярных товарах.',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNDQ0Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAyPC90ZXh0Pjwvc3ZnPg=='
+            },
+            banner3: {
+                number: '003',
+                title: 'Тестовый баннер 3 - Скидки',
+                description: 'Описание для третьего баннера. Здесь может быть информация о скидках и акциях.',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNTU1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciAzPC90ZXh0Pjwvc3ZnPg=='
+            },
+            banner4: {
+                number: '004',
+                title: 'Тестовый баннер 4 - Нижний баннер',
+                description: 'Описание для четвертого баннера (нижний).',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNjY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkJhbm5lciA0PC90ZXh0Pjwvc3ZnPg=='
+            }
+        };
+
+        // Добавление тестовых данных
+        function addTestData() {
+            const pageContent = {
+                main: testBannerData
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(pageContent));
+            console.log('✅ Тестовые данные добавлены:', pageContent);
+            
+            showCurrentData();
+            updateBannerPreviews();
+            showDataStructure();
+        }
+
+        // Очистка данных
+        function clearTestData() {
+            localStorage.removeItem('pageContent');
+            console.log('🗑️ Данные очищены');
+            
+            showCurrentData();
+            updateBannerPreviews();
+            showDataStructure();
+        }
+
+        // Показать текущие данные
+        function showCurrentData() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            console.log('📦 Текущие данные в localStorage:', pageContent);
+            
+            const status = document.querySelector('.status');
+            if (pageContent.main) {
+                status.className = 'status success';
+                status.innerHTML = `
+                    <p><strong>✅ Данные найдены!</strong></p>
+                    <p>Найдено баннеров: ${Object.keys(pageContent.main).length}</p>
+                    <p>Структура: pageContent.main.{banner1, banner2, banner3, banner4}</p>
+                `;
+            } else {
+                status.className = 'status error';
+                status.innerHTML = `
+                    <p><strong>❌ Данные не найдены</strong></p>
+                    <p>Нажмите "Добавить тестовые данные" для создания тестовых баннеров</p>
+                `;
+            }
+        }
+
+        // Обновить предварительный просмотр баннеров
+        function updateBannerPreviews() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = pageContent.main || {};
+            
+            const container = document.getElementById('bannerPreviews');
+            container.innerHTML = '';
+            
+            Object.keys(mainContent).forEach(bannerKey => {
+                const banner = mainContent[bannerKey];
+                const preview = document.createElement('div');
+                preview.className = 'banner-preview';
+                preview.innerHTML = `
+                    <h3>${bannerKey.toUpperCase()}</h3>
+                    <p><strong>Номер:</strong> ${banner.number || 'Не указан'}</p>
+                    <p><strong>Заголовок:</strong> ${banner.title || 'Не указан'}</p>
+                    <p><strong>Описание:</strong> ${banner.description || 'Не указано'}</p>
+                    ${banner.image ? `<img src="${banner.image}" alt="${bannerKey}">` : '<p>Изображение не загружено</p>'}
+                `;
+                container.appendChild(preview);
+            });
+            
+            if (Object.keys(mainContent).length === 0) {
+                container.innerHTML = '<p>Нет данных для отображения</p>';
+            }
+        }
+
+        // Показать структуру данных
+        function showDataStructure() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const container = document.getElementById('dataStructure');
+            
+            container.innerHTML = `
+                <h4>Структура pageContent:</h4>
+                <pre style="background: #222; padding: 10px; border-radius: 5px; overflow-x: auto;">${JSON.stringify(pageContent, null, 2)}</pre>
+            `;
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            showCurrentData();
+            updateBannerPreviews();
+            showDataStructure();
+        };
+    </script>
+</body>
+</html>

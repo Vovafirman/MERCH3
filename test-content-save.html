@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест сохранения контента баннеров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .banner-test {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        .banner-test h4 {
+            margin-top: 0;
+            color: #333;
+        }
+        .banner-test input, .banner-test textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .banner-test button {
+            margin: 5px 5px 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест сохранения контента баннеров</h1>
+    
+    <div class="test-section">
+        <h2>📋 Проблема:</h2>
+        <ul>
+            <li>❌ Кнопка "Сохранить" не работает для баннеров 2, 3, 4</li>
+            <li>❌ Баннеры не привязываются к правильным заглушкам</li>
+            <li>❌ Каждый баннер должен управлять своим соответствующим баннером</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Тестирование сохранения:</h2>
+        <button onclick="openAdminPanel()" class="success">⚙️ Открыть админ панель</button>
+        <button onclick="checkLocalStorage()">🔍 Проверить localStorage</button>
+        <button onclick="clearAllContent()" class="error">🗑️ Очистить весь контент</button>
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Тест каждого баннера:</h2>
+        
+        <div class="banner-test">
+            <h4>Баннер 1 (Заглушка "1")</h4>
+            <input type="text" id="banner1-title" placeholder="Заголовок баннера 1" value="ОСЕНЬ-ЗИМА '025-'026: ЛЕГКАЯ КУРТКА ИЗ НЕЙЛОНА">
+            <textarea id="banner1-description" placeholder="Описание баннера 1" rows="3">Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона.</textarea>
+            <button onclick="saveBanner1()" class="success">💾 Сохранить Баннер 1</button>
+            <button onclick="loadBanner1()">📖 Загрузить Баннер 1</button>
+        </div>
+        
+        <div class="banner-test">
+            <h4>Баннер 2 (Заглушка "2")</h4>
+            <input type="text" id="banner2-title" placeholder="Заголовок баннера 2" value="НОВЫЕ ПОСТУПЛЕНИЯ: СПОРТИВНАЯ КОЛЛЕКЦИЯ">
+            <textarea id="banner2-description" placeholder="Описание баннера 2" rows="3">Откройте для себя нашу новую спортивную коллекцию, созданную для активного образа жизни.</textarea>
+            <button onclick="saveBanner2()" class="success">💾 Сохранить Баннер 2</button>
+            <button onclick="loadBanner2()">📖 Загрузить Баннер 2</button>
+        </div>
+        
+        <div class="banner-test">
+            <h4>Баннер 3 (Заглушка "3")</h4>
+            <input type="text" id="banner3-title" placeholder="Заголовок баннера 3" value="ЭКСКЛЮЗИВНАЯ КОЛЛЕКЦИЯ: ПРЕМИУМ МАТЕРИАЛЫ">
+            <textarea id="banner3-description" placeholder="Описание баннера 3" rows="3">Коллекция из эксклюзивных материалов высочайшего качества.</textarea>
+            <button onclick="saveBanner3()" class="success">💾 Сохранить Баннер 3</button>
+            <button onclick="loadBanner3()">📖 Загрузить Баннер 3</button>
+        </div>
+        
+        <div class="banner-test">
+            <h4>Баннер 4 (Нижний баннер "ЦЕНТР КИНО SOUND")</h4>
+            <input type="text" id="banner4-number" placeholder="Номер (например: + 001)" value="+ 001">
+            <input type="text" id="banner4-title" placeholder="Заголовок баннера 4" value="ЦЕНТР КИНО SOUND">
+            <button onclick="saveBanner4()" class="success">💾 Сохранить Баннер 4</button>
+            <button onclick="loadBanner4()">📖 Загрузить Баннер 4</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Результат в localStorage:</h2>
+        <pre id="localStorageResult">Загрузка...</pre>
+    </div>
+
+    <script>
+        // Открыть админ панель
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        // Проверить localStorage
+        function checkLocalStorage() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            let result = 'pageContent в localStorage:\n';
+            result += JSON.stringify(content, null, 2);
+            result += '\n\nmain контент:\n';
+            result += JSON.stringify(mainContent, null, 2);
+            
+            document.getElementById('localStorageResult').textContent = result;
+            updateStatus('✅ localStorage проверен', 'success');
+        }
+        
+        // Очистить весь контент
+        function clearAllContent() {
+            localStorage.removeItem('pageContent');
+            updateStatus('🗑️ Весь контент очищен', 'success');
+            checkLocalStorage();
+        }
+        
+        // Сохранить баннер 1
+        function saveBanner1() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            content.main.banner1 = {
+                title: document.getElementById('banner1-title').value,
+                description: document.getElementById('banner1-description').value
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(content));
+            updateStatus('✅ Баннер 1 сохранен', 'success');
+            checkLocalStorage();
+        }
+        
+        // Сохранить баннер 2
+        function saveBanner2() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            content.main.banner2 = {
+                title: document.getElementById('banner2-title').value,
+                description: document.getElementById('banner2-description').value
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(content));
+            updateStatus('✅ Баннер 2 сохранен', 'success');
+            checkLocalStorage();
+        }
+        
+        // Сохранить баннер 3
+        function saveBanner3() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            content.main.banner3 = {
+                title: document.getElementById('banner3-title').value,
+                description: document.getElementById('banner3-description').value
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(content));
+            updateStatus('✅ Баннер 3 сохранен', 'success');
+            checkLocalStorage();
+        }
+        
+        // Сохранить баннер 4
+        function saveBanner4() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            content.main.banner4 = {
+                number: document.getElementById('banner4-number').value,
+                title: document.getElementById('banner4-title').value
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(content));
+            updateStatus('✅ Баннер 4 сохранен', 'success');
+            checkLocalStorage();
+        }
+        
+        // Загрузить баннер 1
+        function loadBanner1() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const banner = content.main?.banner1;
+            
+            if (banner) {
+                document.getElementById('banner1-title').value = banner.title || '';
+                document.getElementById('banner1-description').value = banner.description || '';
+                updateStatus('📖 Баннер 1 загружен', 'success');
+            } else {
+                updateStatus('❌ Баннер 1 не найден', 'error');
+            }
+        }
+        
+        // Загрузить баннер 2
+        function loadBanner2() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const banner = content.main?.banner2;
+            
+            if (banner) {
+                document.getElementById('banner2-title').value = banner.title || '';
+                document.getElementById('banner2-description').value = banner.description || '';
+                updateStatus('📖 Баннер 2 загружен', 'success');
+            } else {
+                updateStatus('❌ Баннер 2 не найден', 'error');
+            }
+        }
+        
+        // Загрузить баннер 3
+        function loadBanner3() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const banner = content.main?.banner3;
+            
+            if (banner) {
+                document.getElementById('banner3-title').value = banner.title || '';
+                document.getElementById('banner3-description').value = banner.description || '';
+                updateStatus('📖 Баннер 3 загружен', 'success');
+            } else {
+                updateStatus('❌ Баннер 3 не найден', 'error');
+            }
+        }
+        
+        // Загрузить баннер 4
+        function loadBanner4() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const banner = content.main?.banner4;
+            
+            if (banner) {
+                document.getElementById('banner4-number').value = banner.number || '';
+                document.getElementById('banner4-title').value = banner.title || '';
+                updateStatus('📖 Баннер 4 загружен', 'success');
+            } else {
+                updateStatus('❌ Баннер 4 не найден', 'error');
+            }
+        }
+        
+        // Обновить статус
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию сохранения баннеров', 'info');
+        checkLocalStorage();
+    </script>
+</body>
+</html> 

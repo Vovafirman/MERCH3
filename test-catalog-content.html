@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест контента каталога</title>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .test-button {
+            background: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .test-button:hover {
+            background: #0056b3;
+        }
+
+        .image-upload {
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            background: #444;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+
+        .image-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .status {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info { color: #2196F3; }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #444;
+            color: #fff;
+        }
+
+        .catalog-preview {
+            background: #444;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .catalog-preview h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .catalog-preview img {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тест контента каталога</h1>
+        
+        <div class="status info">
+            Этот тест проверяет, правильно ли работает система контента для каталога
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Тестовые данные каталога</h3>
+            <input type="text" id="testTitle" placeholder="Заголовок" value="ТЕСТОВЫЙ КАТАЛОГ">
+            <textarea id="testDescription" placeholder="Описание" rows="3">Это тестовое описание для каталога. Здесь может быть информация о товарах и категориях.</textarea>
+            
+            <div class="image-upload" onclick="document.getElementById('testImageInput').click()">
+                <p>📁 Нажмите для загрузки изображения</p>
+                <input type="file" id="testImageInput" accept="image/*" style="display: none;" onchange="handleTestImage(event)">
+            </div>
+            
+            <div id="testImagePreview"></div>
+            
+            <button class="test-button" onclick="saveTestData()">💾 Сохранить данные каталога</button>
+            <button class="test-button" onclick="loadTestData()">📂 Загрузить данные</button>
+            <button class="test-button" onclick="checkStorage()">🔍 Проверить localStorage</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Предварительный просмотр каталога</h3>
+            <div id="catalogPreview"></div>
+        </div>
+
+        <div class="status">
+            <p><strong>Инструкция:</strong></p>
+            <ol>
+                <li>Введите заголовок и описание для каталога</li>
+                <li>Загрузите изображение</li>
+                <li>Нажмите "Сохранить данные каталога"</li>
+                <li>Проверьте предварительный просмотр</li>
+                <li>Откройте страницу каталога и обновите её (F5)</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let currentImageData = null;
+
+        // Обработка загрузки изображения
+        function handleTestImage(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImageData = e.target.result;
+                    
+                    const preview = document.getElementById('testImagePreview');
+                    preview.innerHTML = `
+                        <div class="image-preview">
+                            <h4>Предварительный просмотр:</h4>
+                            <img src="${currentImageData}" alt="Preview">
+                            <p>Размер: ${(currentImageData.length * 0.75 / 1024).toFixed(2)} KB</p>
+                        </div>
+                    `;
+                    
+                    console.log('✅ Изображение загружено:', currentImageData.substring(0, 50) + '...');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Сохранение тестовых данных
+        function saveTestData() {
+            const title = document.getElementById('testTitle').value;
+            const description = document.getElementById('testDescription').value;
+            
+            if (!currentImageData) {
+                alert('Сначала загрузите изображение!');
+                return;
+            }
+            
+            const testData = {
+                number: '001',
+                title: title,
+                description: description,
+                image: currentImageData,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            // Сохраняем в структуре pageContent для каталога
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!pageContent.catalog) pageContent.catalog = {};
+            pageContent.catalog.hero = testData;
+            
+            localStorage.setItem('pageContent', JSON.stringify(pageContent));
+            
+            console.log('✅ Данные каталога сохранены:', testData);
+            console.log('📦 Обновленный pageContent:', pageContent);
+            
+            showResult('✅ Данные каталога успешно сохранены!', 'success');
+            updateCatalogPreview();
+        }
+
+        // Загрузка тестовых данных
+        function loadTestData() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const catalogContent = pageContent.catalog || {};
+            const hero = catalogContent.hero;
+            
+            if (hero) {
+                document.getElementById('testTitle').value = hero.title || '';
+                document.getElementById('testDescription').value = hero.description || '';
+                
+                if (hero.image) {
+                    currentImageData = hero.image;
+                    const preview = document.getElementById('testImagePreview');
+                    preview.innerHTML = `
+                        <div class="image-preview">
+                            <h4>Загруженное изображение:</h4>
+                            <img src="${hero.image}" alt="Loaded">
+                            <p>Размер: ${(hero.image.length * 0.75 / 1024).toFixed(2)} KB</p>
+                        </div>
+                    `;
+                }
+                
+                showResult('✅ Данные каталога загружены!', 'success');
+                updateCatalogPreview();
+            } else {
+                showResult('❌ Данные каталога не найдены', 'error');
+            }
+        }
+
+        // Проверка localStorage
+        function checkStorage() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const catalogContent = pageContent.catalog || {};
+            const hero = catalogContent.hero;
+            
+            const result = document.getElementById('catalogPreview');
+            
+            if (hero) {
+                result.innerHTML = `
+                    <div class="catalog-preview">
+                        <h2>Данные каталога в localStorage:</h2>
+                        <p><strong>Заголовок:</strong> ${hero.title}</p>
+                        <p><strong>Описание:</strong> ${hero.description}</p>
+                        <p><strong>Изображение:</strong> ${hero.image ? 'Загружено' : 'Отсутствует'}</p>
+                        <p><strong>Размер изображения:</strong> ${hero.image ? (hero.image.length * 0.75 / 1024).toFixed(2) + ' KB' : 'N/A'}</p>
+                        ${hero.image ? `<img src="${hero.image}" alt="Catalog Hero">` : ''}
+                    </div>
+                `;
+            } else {
+                result.innerHTML = '<p>❌ Данные каталога не найдены в localStorage</p>';
+            }
+        }
+
+        // Обновление предварительного просмотра каталога
+        function updateCatalogPreview() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const catalogContent = pageContent.catalog || {};
+            const hero = catalogContent.hero;
+            
+            const preview = document.getElementById('catalogPreview');
+            
+            if (hero) {
+                preview.innerHTML = `
+                    <div class="catalog-preview">
+                        <h2>Предварительный просмотр каталога:</h2>
+                        <div style="background: #333; padding: 20px; border-radius: 8px; margin: 10px 0;">
+                            ${hero.image ? `<img src="${hero.image}" alt="Hero" style="width: 100%; max-width: 400px; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">` : '<div style="width: 100%; height: 200px; background: #555; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">Изображение отсутствует</div>'}
+                            <h3 style="color: #fff; margin-bottom: 10px;">${hero.title || 'Заголовок отсутствует'}</h3>
+                            <p style="color: #fff; line-height: 1.5;">${hero.description || 'Описание отсутствует'}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                preview.innerHTML = '<p>❌ Нет данных для предварительного просмотра</p>';
+            }
+        }
+
+        // Показать результат
+        function showResult(message, type) {
+            const result = document.createElement('div');
+            result.className = type;
+            result.textContent = message;
+            result.style.cssText = `
+                background: #333;
+                padding: 10px;
+                border-radius: 5px;
+                margin: 10px 0;
+                text-align: center;
+            `;
+            
+            document.querySelector('.test-container').appendChild(result);
+            
+            setTimeout(() => {
+                result.remove();
+            }, 3000);
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            checkStorage();
+            updateCatalogPreview();
+        };
+    </script>
+</body>
+</html>

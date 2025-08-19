@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест исправления кнопки "Сохранить товар"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .checklist {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .checklist li {
+            margin: 5px 0;
+            padding: 5px 0;
+        }
+        .checklist li.completed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .product-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест исправления кнопки "Сохранить товар"</h1>
+    
+    <div class="test-section">
+        <h2>📋 Что исправлено</h2>
+        <div class="checklist">
+            <ol>
+                <li class="completed">✅ Убраны кнопки "Обновить список" и "Тест обновления товара" из админ панели</li>
+                <li class="completed">✅ Исправлена кнопка "Сохранить товар" при редактировании</li>
+                <li class="completed">✅ Редактирование теперь работает как добавление нового товара</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>1. Создание тестового товара для редактирования</h2>
+        <button onclick="createTestProduct()" class="success">🛍️ Создать тестовый товар</button>
+        <button onclick="checkTestProduct()">🔍 Проверить товар</button>
+        
+        <div id="productInfo" class="product-info" style="display: none;">
+            <h3>Информация о тестовом товаре:</h3>
+            <div id="productDetails"></div>
+        </div>
+        
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Тестирование редактирования</h2>
+        <button onclick="openAdminPanel()">⚙️ Открыть админ панель</button>
+        <button onclick="openProductPage()">📄 Открыть страницу товара</button>
+        
+        <div class="checklist">
+            <h3>Инструкции по тестированию:</h3>
+            <ol>
+                <li>1. Создайте тестовый товар кнопкой выше</li>
+                <li>2. Откройте админ панель</li>
+                <li>3. Найдите товар с ID 888 в списке</li>
+                <li>4. Нажмите "Редактировать"</li>
+                <li>5. Измените название, цену или описание</li>
+                <li>6. Нажмите "Сохранить товар"</li>
+                <li>7. Проверьте, что изменения сохранились</li>
+                <li>8. Откройте страницу товара и убедитесь, что изменения отобразились</li>
+            </ol>
+            
+            <h3>Что должно работать:</h3>
+            <ul>
+                <li>✅ Кнопка "Сохранить товар" работает при редактировании</li>
+                <li>✅ Изменения сохраняются в localStorage</li>
+                <li>✅ Изменения отображаются на странице товара</li>
+                <li>✅ Нет лишних кнопок "Обновить список" и "Тест обновления товара"</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Создание тестового товара
+        function createTestProduct() {
+            const testProduct = {
+                id: 888,
+                name: "Тестовый товар для редактирования",
+                price: 1500,
+                description: "Этот товар создан для тестирования функции редактирования",
+                images: [],
+                sizes: ["S", "M", "L"],
+                colors: ["Красный", "Синий"],
+                category: "mens-clothing",
+                material: "Хлопок",
+                season: "Лето",
+                style: "Повседневный",
+                country: "Россия"
+            };
+            
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const existingIndex = products.findIndex(p => p.id === 888);
+            
+            if (existingIndex !== -1) {
+                products[existingIndex] = testProduct;
+            } else {
+                products.push(testProduct);
+            }
+            
+            localStorage.setItem('products', JSON.stringify(products));
+            updateStatus('✅ Тестовый товар создан! ID: 888', 'success');
+            showProductInfo(testProduct);
+        }
+        
+        // Проверка тестового товара
+        function checkTestProduct() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const testProduct = products.find(p => p.id === 888);
+            
+            if (testProduct) {
+                updateStatus(`✅ Товар найден: ${testProduct.name}`, 'success');
+                showProductInfo(testProduct);
+            } else {
+                updateStatus('❌ Тестовый товар не найден!', 'error');
+                hideProductInfo();
+            }
+        }
+        
+        // Показать информацию о товаре
+        function showProductInfo(product) {
+            const productInfo = document.getElementById('productInfo');
+            const productDetails = document.getElementById('productDetails');
+            
+            productDetails.innerHTML = `
+                <p><strong>ID:</strong> ${product.id}</p>
+                <p><strong>Название:</strong> ${product.name}</p>
+                <p><strong>Цена:</strong> ${product.price} ₽</p>
+                <p><strong>Описание:</strong> ${product.description}</p>
+                <p><strong>Размеры:</strong> ${product.sizes ? product.sizes.join(', ') : 'Не указаны'}</p>
+                <p><strong>Цвета:</strong> ${product.colors ? product.colors.join(', ') : 'Не указаны'}</p>
+            `;
+            
+            productInfo.style.display = 'block';
+        }
+        
+        // Скрыть информацию о товаре
+        function hideProductInfo() {
+            document.getElementById('productInfo').style.display = 'none';
+        }
+        
+        // Открытие страниц
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+        }
+        
+        function openProductPage() {
+            window.open('product.html?id=888', '_blank');
+        }
+        
+        // Обновление статуса
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию исправлений', 'info');
+        
+        // Автоматически проверяем товар при загрузке
+        setTimeout(() => {
+            checkTestProduct();
+        }, 500);
+    </script>
+</body>
+</html> 

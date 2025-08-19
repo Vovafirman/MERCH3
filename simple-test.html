@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простой тест обновления</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Простой тест обновления товара</h1>
+        
+        <p>Этот тест создаст товар с ID=121 и обновит его данные.</p>
+        
+        <button onclick="createAndUpdateProduct()">🎯 Создать и обновить товар</button>
+        <button onclick="openProductPage()">🔗 Открыть страницу товара</button>
+        <button onclick="clearProducts()">🗑️ Очистить все товары</button>
+        
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        function createAndUpdateProduct() {
+            try {
+                // Создаем тестовый товар
+                const testProduct = {
+                    id: 121,
+                    article: "TEST121",
+                    name: "ОБНОВЛЕННАЯ куртка с капюшоном",
+                    description: "Это ОБНОВЛЕННОЕ описание куртки - изменено в " + new Date().toLocaleTimeString(),
+                    price: 3000,
+                    category: "jackets",
+                    material: "ОБНОВЛЕННЫЙ материал - 100% полиэстер",
+                    season: "ОБНОВЛЕННЫЙ сезон - Весна/Осень",
+                    style: "ОБНОВЛЕННЫЙ стиль - Спортивный",
+                    country: "ОБНОВЛЕННАЯ страна - Китай",
+                    sizes: ["S", "M", "L", "XL", "XXL"],
+                    colors: ["Красный", "Синий", "Зеленый", "Желтый"],
+                    images: [
+                        "https://via.placeholder.com/400x500/ff0000/ffffff?text=ОБНОВЛЕНО1",
+                        "https://via.placeholder.com/400x500/0000ff/ffffff?text=ОБНОВЛЕНО2",
+                        "https://via.placeholder.com/400x500/00ff00/ffffff?text=ОБНОВЛЕНО3"
+                    ],
+                    washing: "ОБНОВЛЕННАЯ стирка - при 30°C",
+                    composition: "ОБНОВЛЕННЫЙ состав - 100% полиэстер",
+                    care: "ОБНОВЛЕННЫЙ уход - бережная стирка"
+                };
+                
+                // Сохраняем в localStorage
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const existingIndex = products.findIndex(p => p.id === 121);
+                
+                if (existingIndex !== -1) {
+                    products[existingIndex] = testProduct;
+                } else {
+                    products.push(testProduct);
+                }
+                
+                localStorage.setItem('products', JSON.stringify(products));
+                
+                showResult('✅ Товар успешно создан и обновлен! Теперь откройте страницу товара.', 'success');
+                console.log('🔄 Товар сохранен:', testProduct);
+                
+            } catch (error) {
+                showResult('❌ Ошибка: ' + error.message, 'error');
+                console.error('Ошибка:', error);
+            }
+        }
+        
+        function openProductPage() {
+            window.open('product.html?id=121', '_blank');
+        }
+        
+        function clearProducts() {
+            localStorage.removeItem('products');
+            showResult('🗑️ Все товары удалены!', 'success');
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+        }
+        
+        // Показываем текущие товары при загрузке
+        window.onload = function() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product121 = products.find(p => p.id === 121);
+            
+            if (product121) {
+                showResult(`📋 Товар с ID=121 найден: "${product121.name}"`, 'success');
+            } else {
+                showResult('ℹ️ Товар с ID=121 не найден. Нажмите "Создать и обновить товар"', 'error');
+            }
+        };
+    </script>
+</body>
+</html> 

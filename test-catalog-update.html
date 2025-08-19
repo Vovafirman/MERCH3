@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест обновления каталога</title>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .test-button {
+            background: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .test-button:hover {
+            background: #0056b3;
+        }
+
+        .image-preview {
+            background: #444;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+
+        .image-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .status {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info { color: #2196F3; }
+
+        .catalog-preview {
+            background: #444;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .catalog-preview h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .catalog-preview img {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тест обновления каталога</h1>
+        
+        <div class="status info">
+            Этот тест проверяет, правильно ли обновляется каталог из админ панели
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Тестовые изображения</h3>
+            <button class="test-button" onclick="setTestImage1()">Установить тестовое изображение 1</button>
+            <button class="test-button" onclick="setTestImage2()">Установить тестовое изображение 2</button>
+            <button class="test-button" onclick="clearImages()">Очистить изображения</button>
+            <button class="test-button" onclick="checkCurrentData()">Проверить текущие данные</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Предварительный просмотр</h3>
+            <div id="catalogPreviews"></div>
+        </div>
+
+        <div class="status">
+            <p><strong>Инструкция:</strong></p>
+            <ol>
+                <li>Нажмите "Установить тестовое изображение 1"</li>
+                <li>Откройте админ панель и измените баннер каталога</li>
+                <li>Вернитесь на страницу каталога и обновите её (F5)</li>
+                <li>Проверьте, что изображение обновилось</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Тестовые изображения
+        const testImages = {
+            image1: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmYwMDAwIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNhdGFsb2cgMSA8L3RleHQ+PC9zdmc+',
+            image2: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDAwMGZmIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNhdGFsb2cgMiA8L3RleHQ+PC9zdmc+'
+        };
+
+        // Установить тестовое изображение 1
+        function setTestImage1() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!pageContent.catalog) pageContent.catalog = {};
+            
+            pageContent.catalog.hero = {
+                number: '001',
+                title: 'ТЕСТОВЫЙ КАТАЛОГ 1',
+                description: 'Это тестовое описание для проверки обновления каталога. Здесь может быть информация о товарах.',
+                image: testImages.image1
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(pageContent));
+            console.log('✅ Тестовое изображение каталога 1 установлено');
+            checkCurrentData();
+        }
+
+        // Установить тестовое изображение 2
+        function setTestImage2() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!pageContent.catalog) pageContent.catalog = {};
+            
+            pageContent.catalog.hero = {
+                number: '001',
+                title: 'ТЕСТОВЫЙ КАТАЛОГ 2',
+                description: 'Это тестовое описание для проверки обновления каталога. Здесь может быть информация о товарах.',
+                image: testImages.image2
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(pageContent));
+            console.log('✅ Тестовое изображение каталога 2 установлено');
+            checkCurrentData();
+        }
+
+        // Очистить изображения
+        function clearImages() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (pageContent.catalog && pageContent.catalog.hero) {
+                delete pageContent.catalog.hero.image;
+                localStorage.setItem('pageContent', JSON.stringify(pageContent));
+                console.log('🗑️ Изображения каталога очищены');
+                checkCurrentData();
+            }
+        }
+
+        // Проверить текущие данные
+        function checkCurrentData() {
+            const pageContent = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const catalogContent = pageContent.catalog || {};
+            
+            const container = document.getElementById('catalogPreviews');
+            container.innerHTML = '';
+            
+            if (catalogContent.hero) {
+                const preview = document.createElement('div');
+                preview.className = 'catalog-preview';
+                preview.innerHTML = `
+                    <h2>Данные каталога</h2>
+                    <p><strong>Заголовок:</strong> ${catalogContent.hero.title || 'Не указан'}</p>
+                    <p><strong>Описание:</strong> ${catalogContent.hero.description || 'Не указано'}</p>
+                    <p><strong>Изображение:</strong> ${catalogContent.hero.image ? 'Загружено' : 'Не загружено'}</p>
+                    ${catalogContent.hero.image ? `<img src="${catalogContent.hero.image}" alt="Catalog Hero">` : '<p>Изображение отсутствует</p>'}
+                `;
+                container.appendChild(preview);
+            } else {
+                container.innerHTML = '<p>Данные каталога не найдены</p>';
+            }
+            
+            console.log('📦 Текущие данные каталога:', catalogContent);
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            checkCurrentData();
+        };
+    </script>
+</body>
+</html>

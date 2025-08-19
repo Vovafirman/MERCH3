@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест сохранения админ панели</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .image-preview {
+            margin: 10px 0;
+        }
+        .image-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .form-actions {
+            margin-top: 20px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест сохранения админ панели</h1>
+    
+    <div class="test-section">
+        <h2>📋 Инструкция</h2>
+        <p>Этот тест поможет проверить, работает ли функция сохранения из админ панели.</p>
+        <ol>
+            <li>Нажмите кнопку "Открыть модальное окно"</li>
+            <li>Заполните поля</li>
+            <li>Нажмите "Сохранить"</li>
+            <li>Проверьте результат</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Тестирование</h2>
+        <button onclick="testEditContent()" class="btn btn-success">📝 Открыть модальное окно</button>
+        <button onclick="checkStorage()" class="btn">🔍 Проверить localStorage</button>
+        <button onclick="clearStorage()" class="btn">🗑️ Очистить localStorage</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Статус</h2>
+        <div id="status"></div>
+        <div id="storage-info"></div>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function testEditContent() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const pageContent = content.main || {};
+            const banner = pageContent.banner1 || {};
+            
+            // Создаем модальное окно для редактирования
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h3>Редактировать банер</h3>
+                    <form id="contentForm">
+                        <div class="form-group">
+                            <label>Изображение баннера:</label>
+                            <input type="file" id="contentImage" accept="image/*">
+                            <div class="image-preview">
+                                <img id="imagePreview" src="${banner.image || ''}" alt="Preview" style="${banner.image ? '' : 'display: none;'}">
+                                ${!banner.image ? '<p style="color: #666; font-style: italic;">Изображение не загружено</p>' : ''}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Заглавный текст/оглавление:</label>
+                            <textarea id="contentTitle" rows="3" placeholder="Введите заглавный текст...">${banner.title || ''}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание (текст под заголовком):</label>
+                            <textarea id="contentDescription" rows="4" placeholder="Введите описание...">${banner.description || ''}</textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" onclick="testSaveContent('main', 'banner1')">Сохранить</button>
+                            <button type="button" onclick="closeTestModal()">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Обработчик загрузки изображения
+            document.getElementById('contentImage').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const imagePreview = document.getElementById('imagePreview');
+                const imagePreviewContainer = imagePreview.parentElement;
+                
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        // Удаляем сообщение "Изображение не загружено"
+                        const noImageMessage = imagePreviewContainer.querySelector('p');
+                        if (noImageMessage) {
+                            noImageMessage.remove();
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function testSaveContent(pageName, bannerKey) {
+            console.log('Тестирование сохранения контента:', pageName, bannerKey);
+            
+            try {
+                const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+                if (!content[pageName]) {
+                    content[pageName] = {};
+                }
+                
+                const imageFile = document.getElementById('contentImage').files[0];
+                const title = document.getElementById('contentTitle') ? document.getElementById('contentTitle').value : '';
+                const description = document.getElementById('contentDescription') ? document.getElementById('contentDescription').value : '';
+                
+                console.log('Данные для сохранения:', { title, description, hasImage: !!imageFile });
+                
+                if (imageFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        // Сохраняем новое изображение
+                        content[pageName][bannerKey] = {
+                            image: e.target.result,
+                            title: title,
+                            description: description
+                        };
+                        
+                        localStorage.setItem('pageContent', JSON.stringify(content));
+                        console.log('Контент сохранен в localStorage:', content);
+                        closeTestModal();
+                        updateStatus('✅ Контент сохранен с изображением!', 'success');
+                        checkStorage();
+                    };
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    // Сохраняем только текст, сохраняя существующее изображение для этого конкретного баннера
+                    const existingContent = content[pageName]?.[bannerKey] || {};
+                    content[pageName][bannerKey] = {
+                        image: existingContent.image || null, // Сохраняем только существующее изображение этого баннера
+                        title: title,
+                        description: description
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    console.log('Контент сохранен в localStorage (без изображения):', content);
+                    closeTestModal();
+                    updateStatus('✅ Контент сохранен (без нового изображения)!', 'success');
+                    checkStorage();
+                }
+            } catch (error) {
+                console.error('Ошибка при сохранении:', error);
+                updateStatus(`❌ Ошибка при сохранении: ${error.message}`, 'error');
+            }
+        }
+
+        function closeTestModal() {
+            const modal = document.querySelector('.modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function checkStorage() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const storageInfo = document.getElementById('storage-info');
+            storageInfo.innerHTML = `<pre>${JSON.stringify(content, null, 2)}</pre>`;
+            updateStatus('🔍 localStorage проверен', 'success');
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('pageContent');
+            updateStatus('🗑️ localStorage очищен', 'success');
+            checkStorage();
+        }
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', function() {
+            updateStatus('🚀 Тест готов к использованию', 'success');
+            checkStorage();
+        });
+    </script>
+</body>
+</html> 

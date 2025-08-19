@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Баннера 2 - Проблема с Путиным</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .banner-display {
+            border: 2px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .banner-image {
+            width: 300px;
+            height: 200px;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .banner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-placeholder {
+            font-size: 48px;
+            font-weight: bold;
+            color: #999;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .data-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        .expected, .actual {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .expected {
+            background: #e8f5e8;
+            border-color: #28a745;
+        }
+        .actual {
+            background: #f8f9fa;
+            border-color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Тест Баннера 2 - Проблема с Путиным</h1>
+    
+    <div class="test-section">
+        <h2>📋 Проблема</h2>
+        <div class="status error">
+            <strong>Проблема:</strong> Баннер 2 должен показывать Путина, но показывает кинотеатр
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Ожидаемое vs Фактическое</h2>
+        <div class="comparison">
+            <div class="expected">
+                <h3>✅ Ожидаемое (из админ панели):</h3>
+                <p><strong>Номер:</strong> 002</p>
+                <p><strong>Заголовок:</strong> ОАОПЛВП</p>
+                <p><strong>Описание:</strong> ВОВА аыа</p>
+                <p><strong>Изображение:</strong> Путин с флагами</p>
+            </div>
+            <div class="actual">
+                <h3>❌ Фактическое (на главной странице):</h3>
+                <p><strong>Номер:</strong> <span id="actual-number">-</span></p>
+                <p><strong>Заголовок:</strong> <span id="actual-title">-</span></p>
+                <p><strong>Описание:</strong> <span id="actual-description">-</span></p>
+                <p><strong>Изображение:</strong> <span id="actual-image">-</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📺 Отображение баннера 2</h2>
+        <div class="banner-display">
+            <div class="banner-image" id="banner-image">
+                <div class="image-placeholder">2</div>
+            </div>
+            <h3>Баннер <span id="banner-number">2</span></h3>
+            <h4 id="banner-title">Заголовок баннера</h4>
+            <p id="banner-description">Описание баннера</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Тестирование</h2>
+        <button onclick="checkLocalStorage()" class="btn">🔍 Проверить localStorage</button>
+        <button onclick="saveBanner2Putin()" class="btn btn-success">💾 Сохранить Баннер 2 (Путин)</button>
+        <button onclick="loadBanner2()" class="btn">📂 Загрузить Баннер 2</button>
+        <button onclick="clearStorage()" class="btn btn-warning">🗑️ Очистить</button>
+        <button onclick="showDebugInfo()" class="btn">🔍 Отладка</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Данные в localStorage</h2>
+        <div id="localStorage-data"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Статус</h2>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function updateDataDisplay(data) {
+            const dataDiv = document.getElementById('localStorage-data');
+            dataDiv.innerHTML = `<div class="data-display">${JSON.stringify(data, null, 2)}</div>`;
+        }
+
+        function updateActualDisplay(banner) {
+            document.getElementById('actual-number').textContent = banner.number || 'не задан';
+            document.getElementById('actual-title').textContent = banner.title || 'не задан';
+            document.getElementById('actual-description').textContent = banner.description || 'не задано';
+            document.getElementById('actual-image').textContent = banner.image ? '✅ Есть' : '❌ Нет';
+        }
+
+        // Проверить localStorage
+        function checkLocalStorage() {
+            console.log('🔍 Проверяем localStorage...');
+            
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            console.log('📦 Содержимое localStorage:', content);
+            
+            updateDataDisplay(content);
+            
+            if (content.main && content.main.banner2) {
+                console.log('✅ Найден Баннер 2 в localStorage:', content.main.banner2);
+                updateStatus('✅ Баннер 2 найден в localStorage', 'success');
+                updateActualDisplay(content.main.banner2);
+            } else {
+                console.log('❌ Баннер 2 не найден в localStorage');
+                updateStatus('❌ Баннер 2 не найден в localStorage', 'error');
+            }
+        }
+
+        // Сохранить Баннер 2 с Путиным
+        function saveBanner2Putin() {
+            console.log('💾 Сохраняем Баннер 2 с Путиным...');
+            
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            if (!content.main) content.main = {};
+            
+            // Данные для Баннера 2 (как в админ панели)
+            content.main.banner2 = {
+                number: '002',
+                title: 'ОАОПЛВП',
+                description: 'ВОВА аыа',
+                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNjY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPvCfkY4g0J/Rg9C40YfQutCw0L0g0J/Rg9C40YfQutCwPC90ZXh0Pjwvc3ZnPg=='
+            };
+            
+            localStorage.setItem('pageContent', JSON.stringify(content));
+            console.log('✅ Баннер 2 с Путиным сохранен');
+            updateStatus('✅ Баннер 2 с Путиным сохранен в localStorage', 'success');
+            
+            // Обновляем отображение
+            checkLocalStorage();
+        }
+
+        // Загрузить Баннер 2
+        function loadBanner2() {
+            console.log('📂 Загружаем Баннер 2...');
+            
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            if (mainContent.banner2) {
+                console.log('✅ Загружаем Баннер 2:', mainContent.banner2);
+                
+                // Обновляем отображение
+                document.getElementById('banner-number').textContent = mainContent.banner2.number || '2';
+                document.getElementById('banner-title').textContent = mainContent.banner2.title || 'Заголовок баннера';
+                document.getElementById('banner-description').textContent = mainContent.banner2.description || 'Описание баннера';
+                
+                const imageElement = document.getElementById('banner-image');
+                if (mainContent.banner2.image) {
+                    imageElement.innerHTML = `<img src="${mainContent.banner2.image}" alt="Баннер 2">`;
+                } else {
+                    imageElement.innerHTML = `<div class="image-placeholder">2</div>`;
+                }
+                
+                updateActualDisplay(mainContent.banner2);
+                updateStatus('✅ Баннер 2 загружен и отображен', 'success');
+            } else {
+                console.log('❌ Баннер 2 не найден в localStorage');
+                updateStatus('❌ Баннер 2 не найден в localStorage', 'error');
+            }
+        }
+
+        // Очистить localStorage
+        function clearStorage() {
+            localStorage.removeItem('pageContent');
+            console.log('🗑️ localStorage очищен');
+            updateStatus('🗑️ localStorage очищен', 'success');
+            
+            // Очищаем отображение
+            document.getElementById('localStorage-data').innerHTML = '';
+            document.getElementById('actual-number').textContent = '-';
+            document.getElementById('actual-title').textContent = '-';
+            document.getElementById('actual-description').textContent = '-';
+            document.getElementById('actual-image').textContent = '-';
+        }
+
+        // Показать отладочную информацию
+        function showDebugInfo() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            updateDataDisplay({
+                localStorage: content,
+                banner2: content.main?.banner2 || 'не найден',
+                hasMain: !!content.main,
+                hasBanner2: !!content.main?.banner2
+            });
+            updateStatus('🔍 Отладочная информация показана', 'info');
+        }
+
+        // Инициализация
+        window.addEventListener('load', function() {
+            updateStatus('🚀 Тест Баннера 2 готов', 'success');
+            checkLocalStorage();
+        });
+    </script>
+</body>
+</html> 

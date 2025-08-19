@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финальный тест</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .image-preview {
+            width: 150px;
+            height: 200px;
+            background: #444;
+            margin: 10px;
+            display: inline-block;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #ddd;
+            position: relative;
+        }
+        .image-preview::after {
+            content: attr(data-index);
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Финальный тест всех исправлений</h1>
+        
+        <div class="test-section">
+            <h3>📋 Что тестируем:</h3>
+            <ul>
+                <li>✅ Загрузка изображений на странице товара</li>
+                <li>✅ Кнопки размеров и цветов в админ панели</li>
+                <li>✅ Обновление данных товара</li>
+            </ul>
+        </div>
+        
+        <button onclick="createTestProduct()">🎯 Создать тестовый товар</button>
+        <button onclick="openProductPage()">🔗 Открыть страницу товара</button>
+        <button onclick="openAdminPanel()">⚙️ Открыть админ панель</button>
+        <button onclick="checkProductData()">📊 Проверить данные товара</button>
+        <button onclick="clearAllData()">🗑️ Очистить все данные</button>
+        
+        <div id="result" class="result" style="display: none;"></div>
+        
+        <div class="test-section">
+            <h3>🖼️ Предварительный просмотр изображений:</h3>
+            <div id="imagePreview" style="text-align: center;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Инструкции по тестированию:</h3>
+            <ol>
+                <li><strong>Создайте тестовый товар</strong> - нажмите первую кнопку</li>
+                <li><strong>Откройте страницу товара</strong> - проверьте, что изображения загрузились</li>
+                <li><strong>Откройте админ панель</strong> - проверьте, что кнопки размеров и цветов нажимаются</li>
+                <li><strong>Отредактируйте товар</strong> в админ панели и сохраните</li>
+                <li><strong>Вернитесь на страницу товара</strong> и нажмите "Обновить данные товара"</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function createTestProduct() {
+            try {
+                const testProduct = {
+                    id: 121,
+                    article: "FINAL_TEST",
+                    name: "ФИНАЛЬНЫЙ ТЕСТ - Товар с изображениями (" + new Date().toLocaleTimeString() + ")",
+                    description: "Этот товар создан для финального тестирования всех исправлений. Должны работать изображения, размеры и цвета.",
+                    price: 5000,
+                    category: "test",
+                    material: "Тестовый материал - 100% хлопок",
+                    season: "Все сезоны - универсальный",
+                    style: "Тестовый стиль - повседневный",
+                    country: "Тестовая страна - Россия",
+                    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+                    colors: ["Красный", "Синий", "Зеленый", "Черный", "Белый"],
+                    images: [
+                        "https://via.placeholder.com/400x500/ff0000/ffffff?text=IMG1",
+                        "https://via.placeholder.com/400x500/0000ff/ffffff?text=IMG2",
+                        "https://via.placeholder.com/400x500/00ff00/ffffff?text=IMG3",
+                        "https://via.placeholder.com/400x500/ffff00/000000?text=IMG4"
+                    ],
+                    washing: "Стирать при 30°C, не отбеливать",
+                    composition: "100% хлопок - тестовый состав",
+                    care: "Бережный уход - гладить при низкой температуре"
+                };
+                
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const existingIndex = products.findIndex(p => p.id === 121);
+                
+                if (existingIndex !== -1) {
+                    products[existingIndex] = testProduct;
+                } else {
+                    products.push(testProduct);
+                }
+                
+                localStorage.setItem('products', JSON.stringify(products));
+                
+                showResult('✅ Тестовый товар создан! Теперь откройте страницу товара для проверки.', 'success');
+                console.log('🎯 Тестовый товар сохранен:', testProduct);
+                
+                // Показываем предварительный просмотр
+                showImagePreview();
+                
+            } catch (error) {
+                showResult('❌ Ошибка: ' + error.message, 'error');
+                console.error('Ошибка:', error);
+            }
+        }
+        
+        function openProductPage() {
+            window.open('product.html?id=121', '_blank');
+            showResult('🔗 Страница товара открыта в новой вкладке. Проверьте изображения!', 'info');
+        }
+        
+        function openAdminPanel() {
+            window.open('admin.html?username=vladimir_firman&password=vova_krut', '_blank');
+            showResult('⚙️ Админ панель открыта. Проверьте кнопки размеров и цветов!', 'info');
+        }
+        
+        function checkProductData() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product121 = products.find(p => p.id === 121);
+            
+            if (product121) {
+                const info = `
+                    📋 Товар найден: "${product121.name}"
+                    💰 Цена: ${product121.price} ₽
+                    📏 Размеры: ${product121.sizes.join(', ')}
+                    🎨 Цвета: ${product121.colors.join(', ')}
+                    🖼️ Изображений: ${product121.images.length}
+                `;
+                showResult(info, 'success');
+                console.log('📊 Данные товара:', product121);
+            } else {
+                showResult('❌ Товар с ID=121 не найден! Создайте тестовый товар.', 'error');
+            }
+        }
+        
+        function clearAllData() {
+            localStorage.removeItem('products');
+            showResult('🗑️ Все данные товаров удалены!', 'success');
+            document.getElementById('imagePreview').innerHTML = '';
+        }
+        
+        function showImagePreview() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product121 = products.find(p => p.id === 121);
+            
+            if (product121 && product121.images) {
+                const previewDiv = document.getElementById('imagePreview');
+                previewDiv.innerHTML = '';
+                
+                product121.images.forEach((image, index) => {
+                    const imgDiv = document.createElement('div');
+                    imgDiv.className = 'image-preview';
+                    imgDiv.style.backgroundImage = `url(${image})`;
+                    imgDiv.setAttribute('data-index', index + 1);
+                    imgDiv.title = `Изображение ${index + 1}: ${image}`;
+                    previewDiv.appendChild(imgDiv);
+                });
+                
+                showResult(`🖼️ Предварительный просмотр: ${product121.images.length} изображений`, 'info');
+            }
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = message.replace(/\n/g, '<br>');
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+        }
+        
+        // Проверяем товар при загрузке
+        window.onload = function() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product121 = products.find(p => p.id === 121);
+            
+            if (product121) {
+                showResult(`📋 Товар найден: "${product121.name}"`, 'success');
+                showImagePreview();
+            } else {
+                showResult('ℹ️ Товар не найден. Создайте тестовый товар для начала тестирования.', 'info');
+            }
+        };
+    </script>
+</body>
+</html> 

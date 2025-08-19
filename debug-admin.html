@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Админ панели</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-form {
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background: #333;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .success-message {
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .reset-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-form">
+        <h2>Тест входа в админ панель</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Логин:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="login-btn">Войти</button>
+        </form>
+        <div id="message"></div>
+        <button type="button" onclick="resetAuth()" class="reset-btn">
+            🔄 Сбросить данные входа
+        </button>
+    </div>
+
+    <script>
+        // Предустановленные пользователи
+        const adminUsers = [
+            {
+                login: 'centerkino',
+                password: 'kinocenter2025'
+            },
+            {
+                login: 'vladimir_firman',
+                password: 'vova_krut'
+            },
+            {
+                login: 'admin_kino',
+                password: 'admin_ory'
+            }
+        ];
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Сохраняем пользователей в localStorage
+            localStorage.setItem('adminUsers', JSON.stringify(adminUsers));
+            console.log('Пользователи сохранены:', adminUsers);
+            
+            // Обработчик формы
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+        });
+
+        // Функция входа
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+
+            // Получаем список пользователей
+            const users = JSON.parse(localStorage.getItem('adminUsers') || '[]');
+            
+            console.log('Попытка входа:', { username, password });
+            console.log('Доступные пользователи:', users);
+
+            // Проверяем учетные данные
+            const user = users.find(u => u.login === username && u.password === password);
+
+            if (user) {
+                message.textContent = '✅ Успешный вход!';
+                message.className = 'success-message';
+                console.log('Вход успешен для пользователя:', username);
+            } else {
+                message.textContent = '❌ Неверный логин или пароль';
+                message.className = 'error-message';
+                console.log('Пользователь не найден');
+            }
+        }
+
+        // Функция сброса
+        function resetAuth() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminUser');
+            localStorage.removeItem('adminUsers');
+            document.getElementById('message').textContent = '🔄 Данные сброшены. Страница перезагрузится...';
+            document.getElementById('message').className = 'success-message';
+            setTimeout(() => location.reload(), 1000);
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест бургер меню</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { background: #28a745; }
+        .error { background: #dc3545; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        
+        /* Burger menu styles */
+        .burger-menu {
+            width: 20px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .burger-line {
+            width: 100%;
+            height: 1px;
+            background: #000;
+            transition: all 0.3s;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 200px;
+            padding: 20px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            z-index: 1001;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-link {
+            display: block;
+            color: #000;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 12px 30px;
+            transition: background 0.2s;
+        }
+        .dropdown-link:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .nav-links {
+            position: relative;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>🍔 Тест бургер меню</h1>
+    
+    <div class="test-section">
+        <h2>🧪 Тестовое бургер меню:</h2>
+        <div class="nav-links">
+            <div class="burger-menu" id="testBurgerMenu">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </div>
+            <div class="dropdown-menu" id="testDropdownMenu">
+                <a href="#" class="dropdown-link">Главная</a>
+                <a href="#" class="dropdown-link">Каталог</a>
+                <a href="#" class="dropdown-link">О нас</a>
+                <a href="#" class="dropdown-link">Избранное</a>
+            </div>
+        </div>
+        <p>Нажмите на бургер меню выше, чтобы проверить работу</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Тестирование help.html:</h2>
+        <button onclick="openHelpPage()" class="success">📄 Открыть help.html</button>
+        <button onclick="checkHelpPage()" class="success">🔍 Проверить help.html</button>
+        <div id="status" class="status info">Статус: Ожидание</div>
+    </div>
+
+    <script>
+        // Тестовое бургер меню
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔧 Инициализация тестового бургер меню...');
+            
+            const testBurgerMenu = document.getElementById('testBurgerMenu');
+            const testDropdownMenu = document.getElementById('testDropdownMenu');
+
+            console.log('Тестовые элементы:', { testBurgerMenu, testDropdownMenu });
+
+            if (testBurgerMenu && testDropdownMenu) {
+                testBurgerMenu.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('🍔 Тестовое бургер меню кликнуто!');
+                    testDropdownMenu.classList.toggle('active');
+                    console.log('Тестовое меню активно:', testDropdownMenu.classList.contains('active'));
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!testBurgerMenu.contains(event.target) && !testDropdownMenu.contains(event.target)) {
+                        testDropdownMenu.classList.remove('active');
+                    }
+                });
+                
+                console.log('✅ Тестовое бургер меню инициализировано');
+            }
+        });
+        
+        // Открыть help.html
+        function openHelpPage() {
+            window.open('help.html', '_blank');
+        }
+        
+        // Проверить help.html
+        function checkHelpPage() {
+            updateStatus('🔍 Проверяем help.html...', 'info');
+            
+            // Попробуем загрузить help.html в iframe для проверки
+            const iframe = document.createElement('iframe');
+            iframe.src = 'help.html';
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+            
+            iframe.onload = function() {
+                try {
+                    const helpDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    const burgerMenu = helpDoc.getElementById('burgerMenu');
+                    const dropdownMenu = helpDoc.getElementById('dropdownMenu');
+                    
+                    console.log('help.html элементы:', { burgerMenu, dropdownMenu });
+                    
+                    if (burgerMenu && dropdownMenu) {
+                        updateStatus('✅ Элементы бургер меню найдены в help.html', 'success');
+                    } else {
+                        updateStatus('❌ Элементы бургер меню НЕ найдены в help.html', 'error');
+                    }
+                } catch (e) {
+                    updateStatus('❌ Ошибка при проверке help.html: ' + e.message, 'error');
+                }
+                
+                document.body.removeChild(iframe);
+            };
+        }
+        
+        // Обновить статус
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+        
+        // Инициализация
+        updateStatus('🚀 Готов к тестированию', 'info');
+    </script>
+</body>
+</html> 

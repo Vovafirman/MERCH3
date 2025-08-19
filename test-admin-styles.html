@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест стилей админ панели</title>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        /* Стили как в админ панели */
+        .content-filters {
+            display: flex !important;
+            gap: 20px !important;
+            margin-bottom: 40px !important;
+            justify-content: center !important;
+        }
+
+        .content-filters .filter-btn {
+            background: #2a2a2a !important;
+            border: 2px solid #444 !important;
+            color: #ffffff !important;
+            padding: 20px 30px !important;
+            border-radius: 10px !important;
+            cursor: pointer !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+            transition: all 0.3s ease !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1px !important;
+            min-width: 200px !important;
+            text-align: center !important;
+        }
+
+        .content-filters .filter-btn:hover {
+            background: #333 !important;
+            border-color: #666 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .content-filters .filter-btn.active {
+            background: #333 !important;
+            border-color: #666 !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .content-section {
+            background: #2a2a2a !important;
+            border-radius: 12px !important;
+            padding: 40px !important;
+            margin-top: 30px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .content-buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 15px !important;
+            margin-top: 30px !important;
+            align-items: center !important;
+            max-width: 400px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .content-btn {
+            background: #2a2a2a !important;
+            color: #ffffff !important;
+            border: 2px solid #444 !important;
+            padding: 30px 20px !important;
+            border-radius: 10px !important;
+            cursor: pointer !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+            transition: all 0.3s ease !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1px !important;
+            min-height: 80px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+            width: 100% !important;
+            margin-bottom: 15px !important;
+        }
+
+        .content-btn:hover {
+            background: #333 !important;
+            border-color: #666 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .content-btn:active {
+            transform: translateY(0) !important;
+        }
+
+        .status {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info { color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тест стилей админ панели</h1>
+        
+        <div class="status info">
+            Если кнопки большие и красивые - стили работают! Если нет - проблема в CSS.
+        </div>
+
+        <!-- Фильтры контента -->
+        <div class="content-filters">
+            <button class="filter-btn active">ГЛАВНАЯ</button>
+            <button class="filter-btn">НОВЫЕ ПОСТУПЛЕНИЯ</button>
+            <button class="filter-btn">КАТАЛОГ</button>
+        </div>
+
+        <!-- Секция контента -->
+        <div class="content-section">
+            <div class="content-buttons">
+                <button class="content-btn">БАНЕР 1</button>
+                <button class="content-btn">БАНЕР 2</button>
+                <button class="content-btn">БАНЕР 3</button>
+                <button class="content-btn">БАНЕР 4 НИЖНИЙ</button>
+            </div>
+        </div>
+
+        <div class="status">
+            <p><strong>Ожидаемый результат:</strong></p>
+            <ul>
+                <li>✅ Кнопки фильтров большие (20px padding, 18px font)</li>
+                <li>✅ Кнопки баннеров очень большие (30px padding, 80px высота)</li>
+                <li>✅ Кнопки по центру экрана</li>
+                <li>✅ При наведении поднимаются вверх</li>
+            </ul>
+        </div>
+
+        <div class="status">
+            <p><a href="admin.html" style="color: #007bff;">Перейти в админ панель</a></p>
+        </div>
+    </div>
+</body>
+</html>

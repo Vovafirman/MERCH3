@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест навигации баннеров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .slider-display {
+            border: 2px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .slider-display img {
+            max-width: 300px;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .image-placeholder {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 48px;
+            font-weight: bold;
+            color: #999;
+            margin: 10px 0;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+        .nav-lines {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .nav-line {
+            width: 80px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .nav-line:hover {
+            background: #007bff;
+        }
+        .nav-line.active {
+            background: #007bff;
+            width: 100px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .data-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Тест навигации баннеров</h1>
+    
+    <div class="test-section">
+        <h2>📋 Цель теста</h2>
+        <div class="status info">
+            <strong>Проверить:</strong> Соединение кнопок "Баннер 1, 2, 3" с соответствующими слайдерами
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📺 Отображение слайдеров</h2>
+        <div class="nav-lines">
+            <div class="nav-line active" id="nav-line-1" onclick="showBanner(0)" title="Баннер 1"></div>
+            <div class="nav-line" id="nav-line-2" onclick="showBanner(1)" title="Баннер 2"></div>
+            <div class="nav-line" id="nav-line-3" onclick="showBanner(2)" title="Баннер 3"></div>
+        </div>
+        
+        <div class="slider-display" id="slider-display">
+            <h3>Текущий слайдер: <span id="current-slider-number">1</span></h3>
+            <div id="slider-image"></div>
+            <h4 id="slider-title">Заголовок слайдера</h4>
+            <p id="slider-description">Описание слайдера</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Тестирование</h2>
+        <button onclick="testSaveBanner1()" class="btn btn-success">💾 Сохранить Баннер 1</button>
+        <button onclick="testSaveBanner2()" class="btn btn-success">💾 Сохранить Баннер 2</button>
+        <button onclick="testSaveBanner3()" class="btn btn-success">💾 Сохранить Баннер 3</button>
+        <button onclick="reloadContent()" class="btn">🔄 Перезагрузить контент</button>
+        <button onclick="clearStorage()" class="btn btn-warning">🗑️ Очистить localStorage</button>
+        <button onclick="showDebugInfo()" class="btn">🔍 Показать отладочную информацию</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Данные</h2>
+        <div id="data-display"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Статус</h2>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentSliderIndex = 0;
+        let banners = [];
+
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function updateDataDisplay(data) {
+            const dataDiv = document.getElementById('data-display');
+            dataDiv.innerHTML = `<div class="data-display">${JSON.stringify(data, null, 2)}</div>`;
+        }
+
+        // Дефолтный контент
+        const defaultSliders = [
+            {
+                number: '001',
+                title: 'Осень-Зима \'025-\'026: Легкая куртка из нейлона',
+                description: 'Актер Исаак Хейл демонстрирует Q100008 - легкую куртку с капюшоном из высокопрочного нейлона.',
+                image: null,
+                imageNumber: '1'
+            },
+            {
+                number: '002',
+                title: 'Весна-Лето \'026: Футболка из хлопка',
+                description: 'Классическая футболка из 100% хлопка с минималистичным дизайном.',
+                image: null,
+                imageNumber: '2'
+            },
+            {
+                number: '003',
+                title: 'Демисезон: Джинсы премиум качества',
+                description: 'Джинсы из денима премиум качества с современным кроем.',
+                image: null,
+                imageNumber: '3'
+            }
+        ];
+
+        // ПРОСТАЯ ЗАГРУЗКА КОНТЕНТА - КАК В ТОВАРАХ
+        function loadContentFromStorage() {
+            console.log('🔄 Загружаем контент из localStorage...');
+            
+            // Получаем данные из localStorage
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            const mainContent = content.main || {};
+            
+            console.log('📦 Данные из localStorage:', mainContent);
+            
+            // Создаем массив баннеров с дефолтными значениями
+            banners = [...defaultSliders];
+            
+            // ПРОСТО ОБНОВЛЯЕМ ДАННЫЕ - КАК В ТОВАРАХ
+            if (mainContent.banner1) {
+                console.log('✅ Обновляем Баннер 1:', mainContent.banner1);
+                banners[0].title = mainContent.banner1.title || banners[0].title;
+                banners[0].description = mainContent.banner1.description || banners[0].description;
+                banners[0].image = mainContent.banner1.image || banners[0].image;
+            }
+            
+            if (mainContent.banner2) {
+                console.log('✅ Обновляем Баннер 2:', mainContent.banner2);
+                banners[1].title = mainContent.banner2.title || banners[1].title;
+                banners[1].description = mainContent.banner2.description || banners[1].description;
+                banners[1].image = mainContent.banner2.image || banners[1].image;
+            }
+            
+            if (mainContent.banner3) {
+                console.log('✅ Обновляем Баннер 3:', mainContent.banner3);
+                banners[2].title = mainContent.banner3.title || banners[2].title;
+                banners[2].description = mainContent.banner3.description || banners[2].description;
+                banners[2].image = mainContent.banner3.image || banners[2].image;
+            }
+            
+            console.log('📋 Финальный массив баннеров:', banners);
+            
+            // Показываем первый баннер
+            showBanner(0);
+            
+            updateStatus('✅ Контент загружен из localStorage', 'success');
+        }
+
+        // ПРОСТО ПОКАЗАТЬ БАННЕР - КАК В ТОВАРАХ
+        function showBanner(index) {
+            if (index < 0 || index >= banners.length) {
+                console.log(`❌ Ошибка: неверный индекс баннера ${index}`);
+                return;
+            }
+            
+            currentSliderIndex = index;
+            const banner = banners[index];
+            
+            console.log(`🎯 Показываем баннер ${index + 1}:`, banner);
+            
+            // Обновляем номер слайдера
+            document.getElementById('current-slider-number').textContent = index + 1;
+            
+            // Обновляем заголовок
+            document.getElementById('slider-title').textContent = banner.title;
+            
+            // Обновляем описание
+            document.getElementById('slider-description').textContent = banner.description;
+            
+            // Обновляем изображение
+            const imageElement = document.getElementById('slider-image');
+            if (banner.image) {
+                imageElement.innerHTML = `<img src="${banner.image}" alt="Слайдер ${index + 1}">`;
+            } else {
+                imageElement.innerHTML = `<div class="image-placeholder">${banner.imageNumber}</div>`;
+            }
+            
+            // Обновляем активную навигационную линию
+            document.querySelectorAll('.nav-line').forEach((line, i) => {
+                line.classList.toggle('active', i === index);
+            });
+            
+            updateStatus(`✅ Показан баннер ${index + 1}`, 'success');
+        }
+
+        // Тест сохранения баннера 1
+        function testSaveBanner1() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+                    if (!content.main) content.main = {};
+                    
+                    content.main.banner1 = {
+                        title: 'ОБНОВЛЕННЫЙ Баннер 1 - ' + Date.now(),
+                        description: 'Это обновленный контент для баннера 1 с новым изображением',
+                        image: e.target.result
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    updateStatus('✅ Баннер 1 сохранен в localStorage', 'success');
+                    
+                    // Перезагружаем контент
+                    loadContentFromStorage();
+                };
+                reader.readAsDataURL(file);
+            };
+            
+            input.click();
+        }
+
+        // Тест сохранения баннера 2
+        function testSaveBanner2() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+                    if (!content.main) content.main = {};
+                    
+                    content.main.banner2 = {
+                        title: 'ОБНОВЛЕННЫЙ Баннер 2 - ' + Date.now(),
+                        description: 'Это обновленный контент для баннера 2 с новым изображением',
+                        image: e.target.result
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    updateStatus('✅ Баннер 2 сохранен в localStorage', 'success');
+                    
+                    // Перезагружаем контент
+                    loadContentFromStorage();
+                };
+                reader.readAsDataURL(file);
+            };
+            
+            input.click();
+        }
+
+        // Тест сохранения баннера 3
+        function testSaveBanner3() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+                    if (!content.main) content.main = {};
+                    
+                    content.main.banner3 = {
+                        title: 'ОБНОВЛЕННЫЙ Баннер 3 - ' + Date.now(),
+                        description: 'Это обновленный контент для баннера 3 с новым изображением',
+                        image: e.target.result
+                    };
+                    
+                    localStorage.setItem('pageContent', JSON.stringify(content));
+                    updateStatus('✅ Баннер 3 сохранен в localStorage', 'success');
+                    
+                    // Перезагружаем контент
+                    loadContentFromStorage();
+                };
+                reader.readAsDataURL(file);
+            };
+            
+            input.click();
+        }
+
+        // Перезагрузить контент
+        function reloadContent() {
+            loadContentFromStorage();
+            updateStatus('🔄 Контент перезагружен', 'info');
+        }
+
+        // Очистить localStorage
+        function clearStorage() {
+            localStorage.removeItem('pageContent');
+            updateStatus('🗑️ localStorage очищен', 'success');
+            loadContentFromStorage();
+        }
+
+        // Показать отладочную информацию
+        function showDebugInfo() {
+            const content = JSON.parse(localStorage.getItem('pageContent') || '{}');
+            updateDataDisplay({
+                localStorage: content,
+                banners: banners,
+                currentIndex: currentSliderIndex,
+                currentBanner: banners[currentSliderIndex]
+            });
+            updateStatus('🔍 Отладочная информация показана', 'info');
+        }
+
+        // Инициализация
+        window.addEventListener('load', function() {
+            updateStatus('🚀 Тест навигации баннеров готов', 'success');
+            loadContentFromStorage();
+        });
+    </script>
+</body>
+</html> 
